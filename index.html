@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Care & Cure Store</title>
+<meta name="theme-color" content="#0e6e56">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--teal:#0e6e56;--teal-bg:#e1f5ee;--ink:#1c1f1e;--mut:#6b716e;--line:#dfe3e1;--bg:#f4f6f5;--card:#fff;--red:#a32d2d;--red-bg:#fcebeb;--amb:#854f0b;--amb-bg:#faeeda;--blu:#185fa5;--blu-bg:#e6f0fa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:16px;color:var(--teal);font-weight:650}
+.who{margin-left:auto;font-size:12px;background:var(--teal-bg);color:var(--teal);padding:4px 10px;border-radius:99px;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:0;background:none;padding:7px 11px;border-radius:8px;font:13px inherit;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--teal-bg);color:var(--teal);font-weight:600}
+nav .dot{display:inline-block;min-width:16px;padding:0 4px;margin-left:4px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;line-height:16px;text-align:center}
+main{max-width:1060px;margin:0 auto;padding:14px 12px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 150px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);flex:1 1 150px}
+input,select,textarea{font:14px inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fd6c6;border-color:var(--teal)}
+input.scan{font-size:16px;border:2px dashed var(--teal);background:#f7fcfa}
+.btn{font:14px inherit;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;flex:0 0 auto}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.btn.d{color:var(--red);border-color:#e9c3c3}
+.btn.s{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.55;cursor:default}
+.mut{color:var(--mut)} .sm{font-size:12px} .r{text-align:right} .b{font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:#eef1f0;color:var(--mut);white-space:nowrap}
+.tag.g{background:var(--teal-bg);color:var(--teal)} .tag.a{background:var(--amb-bg);color:var(--amb)} .tag.rd{background:var(--red-bg);color:var(--red)} .tag.bl{background:var(--blu-bg);color:var(--blu)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}
+th{font-size:12px;color:var(--mut);font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.tile .n{font-size:22px;font-weight:650} .tile .l{font-size:12px;color:var(--mut)}
+.tile.warn .n{color:var(--amb)} .tile.bad .n{color:var(--red)}
+.lines td input{padding:6px 7px;font-size:13px}
+.empty{padding:16px;text-align:center;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer}
+.chip.on{background:var(--teal-bg);border-color:var(--teal);color:var(--teal);font-weight:600}
+.warnbox{background:var(--amb-bg);color:var(--amb);border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+.errbox{background:var(--red-bg);color:var(--red);border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+.okbox{background:var(--teal-bg);color:var(--teal);border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#modal.show{display:flex}
+#modalBody{background:#fff;border-radius:14px 14px 0 0;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:16px}
+@media(min-width:760px){#modal{align-items:center}#modalBody{border-radius:14px}}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#1c1f1e;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;display:none;z-index:60;max-width:92vw}
+#pill{position:fixed;left:10px;bottom:10px;z-index:40;font-size:12px;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--mut);cursor:pointer;max-width:70vw}
+#pill.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+#unsaved{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--red);color:#fff;padding:12px 14px 14px;display:none;box-shadow:0 -4px 14px rgba(0,0,0,.2)}
+#unsaved.show{display:block}
+#unsaved .t{font-weight:650;font-size:15px}
+#unsaved .btn{background:#fff;color:var(--red);border-color:#fff;margin-top:8px;margin-right:6px}
+#saved{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;display:none;z-index:46}
+#cam video{width:100%;border-radius:10px;background:#000}
+.login{max-width:380px;margin:40px auto}
+.stack>*+*{margin-top:8px}
+@media print{header,#pill,#unsaved,#toast,.noprint{display:none!important} main{padding:0;max-width:none} .card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Care &amp; Cure Store</h1><span id="hosp" class="sm mut"></span><span id="who" class="who" style="display:none" onclick="go('me')"></span></div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<div id="pill" onclick="showOutbox()">Starting…</div>
+<div id="unsaved"></div>
+<div id="saved">All changes are saved</div>
+<div id="toast"></div>
+<div id="modal"><div id="modalBody"></div></div>
+<script>
+/* Care & Cure Store v5 (Phase 1). Data lives in the Google Sheet; this page talks to its Apps Script web app. */
+var API_URL = 'PASTE_YOUR_EXEC_ADDRESS_HERE'; // the Apps Script web app address, ending in /exec
+var APP_VERSION = 'st5.0';
+var POLL_MS = 15000;
+var RETRY_S = [3, 8, 15, 30, 60];
+var CAM_LIB = { src: 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js', sri: 'sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+' };
+
+var S = { token: '', me: null, revs: {}, M: null, K: null, users: null, view: 'home', today: '', ix: {}, drafts: {}, editing: false, pendingRender: false, online: true, lastOk: 0, lastErr: '' };
+var LS = { tok: 'ccs_token', data: 'ccs_data', out: 'ccs_outbox', api: 'ccs_api', dev: 'ccs_device' };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function apiUrl() { var u = localStorage.getItem(LS.api) || API_URL; return u; }
+function configured() { return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(apiUrl()); }
+function money(n) { n = Number(n) || 0; return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function qty(n) { n = Number(n) || 0; return (Math.round(n * 1000) / 1000).toLocaleString('en-IN'); }
+function fmtDay(s) { if (!s) return '—'; var p = String(s).slice(0, 10).split('-'); if (p.length < 3) return s; var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(p[1]) - 1]; return Number(p[2]) + ' ' + m + ' ' + p[0]; }
+function fmtTime(s) { if (!s) return ''; return fmtDay(s) + (String(s).length > 10 ? ', ' + String(s).slice(11, 16) : ''); }
+function dayAdd(day, n) { var d = new Date(day + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function todayStr() { return S.today || new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+function newKey() { return 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+function device() { var d = localStorage.getItem(LS.dev); if (!d) { d = 'D' + Math.random().toString(36).slice(2, 8); localStorage.setItem(LS.dev, d); } return d; }
+function toast(msg, ms) { var t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, ms || 3200); }
+function openModal(html) { $('modalBody').innerHTML = html; $('modal').classList.add('show'); }
+function closeModal() { $('modal').classList.remove('show'); stopCamera(); if (S.pendingRender) { S.pendingRender = false; render(); } }
+$('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
+
+/* ================= network ================= */
+function post(body, ms) {
+  if (!configured()) return Promise.reject({ net: true, error: 'This page is not connected to its sheet yet.' });
+  var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 30000);
+  return fetch(apiUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { clearTimeout(timer); if (!r.ok) throw { net: true, error: 'The sheet did not answer (error ' + r.status + ').' }; return r.json().catch(function () { throw { net: true, error: 'The sheet sent back something unreadable.' }; }); },
+      function (e) { clearTimeout(timer); if (e && e.net) throw e; throw { net: true, error: navigator.onLine === false ? 'No internet.' : 'Could not reach the sheet.' }; });
+}
+function getRev() {
+  if (!configured()) return Promise.reject({ net: true });
+  return fetch(apiUrl() + '?action=rev', { redirect: 'follow' }).then(function (r) { return r.json(); });
+}
+
+/* ================= saved copy on this device ================= */
+function saveLocal() {
+  try { localStorage.setItem(LS.data, JSON.stringify({ revs: S.revs, M: S.M, K: S.K, users: S.users, me: S.me, today: S.today, at: Date.now() })); } catch (e) {}
+}
+function loadLocal() {
+  try { var d = JSON.parse(localStorage.getItem(LS.data) || 'null'); if (!d) return false; S.revs = d.revs || {}; S.M = d.M; S.K = d.K; S.users = d.users; S.me = d.me; S.today = d.today; buildIndex(); return !!S.M; } catch (e) { return false; }
+}
+
+/* ================= live refresh ================= */
+function refresh(force) {
+  if (!S.token) return Promise.resolve();
+  var have = force ? { force: true } : { m: S.revs.m || '', s: S.revs.s || '', u: S.revs.u || '' };
+  return post({ action: 'boot', token: S.token, have: have }, 30000).then(function (j) {
+    if (!j.ok) { if (j.auth) signOutLocal('Please sign in again.'); return; }
+    S.online = true; S.lastOk = Date.now();
+    var changed = false;
+    if (j.masters) { S.M = j.masters; changed = true; }
+    if (j.stock) { S.K = j.stock; changed = true; }
+    if (j.users) { S.users = j.users; changed = true; }
+    if (j.me) { if (JSON.stringify(j.me) !== JSON.stringify(S.me)) changed = true; S.me = j.me; }
+    S.revs = j.revs || S.revs; S.today = j.today || S.today;
+    if (changed) { buildIndex(); saveLocal(); softRender(); }
+    paintPill();
+  }, function () { S.online = false; paintPill(); });
+}
+function poll() {
+  if (document.hidden || !S.token) return;
+  getRev().then(function (j) {
+    S.online = true;
+    var r = (j && j.revs) || {};
+    if (String(r.m || '') !== String(S.revs.m || '') || String(r.s || '') !== String(S.revs.s || '') || (S.me && S.me.roles.indexOf('admin') >= 0 && String(r.u || '') !== String(S.revs.u || ''))) refresh();
+    else { S.lastOk = Date.now(); paintPill(); }
+  }, function () { S.online = false; paintPill(); });
+}
+setInterval(poll, POLL_MS);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { poll(); flush(); } });
+window.addEventListener('online', function () { flush(true); poll(); });
+var LIVE_VIEWS = { home: 1, stock: 1, incoming: 1, approvals: 1, me: 1 };
+function softRender() {
+  var a = document.activeElement;
+  var typing = a && /INPUT|SELECT|TEXTAREA/.test(a.tagName);
+  if ($('modal').classList.contains('show') || typing || !LIVE_VIEWS[S.view]) { S.pendingRender = true; paintNav(); return; }
+  render();
+}
+document.addEventListener('focusout', function () { setTimeout(function () { if (S.pendingRender && LIVE_VIEWS[S.view] && !$('modal').classList.contains('show')) { var a = document.activeElement; if (!(a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) { S.pendingRender = false; render(); } } }, 150); });
+
+/* ================= outbox: every save is confirmed by the sheet ================= */
+var OUT = []; var CB = {}; var flushing = false; var retryTimer = null; var retryAt = 0; var tryNo = 0;
+function loadOutbox() { try { OUT = JSON.parse(localStorage.getItem(LS.out) || '[]') || []; } catch (e) { OUT = []; } }
+function saveOutbox() { try { localStorage.setItem(LS.out, JSON.stringify(OUT)); } catch (e) {} }
+/* queue a write; resolves with the sheet's answer (ok) or rejects with a refusal */
+function save(action, payload, label) {
+  var key = newKey();
+  var entry = { key: key, action: action, payload: payload, label: label || action, at: Date.now(), state: 'wait', error: '' };
+  OUT.push(entry); saveOutbox(); paintUnsaved();
+  var p = new Promise(function (res, rej) { CB[key] = { res: res, rej: rej }; });
+  flush(true);
+  return p;
+}
+function flush(now) {
+  if (flushing) return;
+  var next = OUT.filter(function (e) { return e.state === 'wait'; })[0];
+  if (!next) { paintUnsaved(); return; }
+  if (!now && Date.now() < retryAt) return;
+  if (!S.token) { paintUnsaved(); return; }
+  flushing = true; clearTimeout(retryTimer); next.state = 'sending'; paintUnsaved();
+  var body = Object.assign({}, next.payload, { action: next.action, token: S.token, client_key: next.key, device: device() });
+  post(body, 40000).then(function (j) {
+    flushing = false;
+    if (j.ok) {
+      OUT = OUT.filter(function (e) { return e.key !== next.key; }); saveOutbox(); tryNo = 0; retryAt = 0;
+      if (j.revs) { /* new data waits on the sheet: pull it */ }
+      if (j.token) { S.token = j.token; localStorage.setItem(LS.tok, j.token); }
+      if (CB[next.key]) { CB[next.key].res(j); delete CB[next.key]; }
+      flashSaved(); refresh(); flush(true); return;
+    }
+    if (j.auth) { next.state = 'wait'; saveOutbox(); signOutLocal('Please sign in again. Your unsaved changes are kept and go up after you sign in.'); return; }
+    if (j.busy || !j.refused) { next.state = 'wait'; next.error = j.error || 'The sheet could not save it.'; scheduleRetry(); return; }
+    // refused: the sheet said no (for example not enough stock)
+    if (CB[next.key]) { OUT = OUT.filter(function (e) { return e.key !== next.key; }); CB[next.key].rej(j); delete CB[next.key]; }
+    else { next.state = 'refused'; next.error = j.error || 'Refused by the sheet.'; }
+    saveOutbox(); paintUnsaved(j.error); flush(true);
+  }, function (err) {
+    flushing = false; next.state = 'wait'; next.error = (err && err.error) || 'Could not reach the sheet.'; S.online = false; scheduleRetry();
+  });
+}
+function scheduleRetry() {
+  saveOutbox();
+  var s = RETRY_S[Math.min(tryNo, RETRY_S.length - 1)]; tryNo++;
+  retryAt = Date.now() + s * 1000; clearTimeout(retryTimer); retryTimer = setTimeout(function () { flush(true); }, s * 1000);
+  paintUnsaved();
+}
+setInterval(function () { if (OUT.some(function (e) { return e.state === 'wait'; })) paintUnsaved(); }, 1000);
+window.addEventListener('beforeunload', function (e) { if (OUT.length) { e.preventDefault(); e.returnValue = 'Some changes are not saved yet.'; return e.returnValue; } });
+function paintUnsaved(refusal) {
+  var box = $('unsaved'); var waiting = OUT.filter(function (e) { return e.state !== 'refused'; }); var refused = OUT.filter(function (e) { return e.state === 'refused'; });
+  if (refusal) {
+    box.innerHTML = '<div class="t">Not saved</div><div>' + esc(refusal) + '</div><div class="sm" style="opacity:.9">Nothing was changed in the sheet. Fix it and save again.</div><button class="btn s" onclick="hideUnsaved()">OK</button>';
+    box.classList.add('show'); box._sticky = Date.now() + 8000; paintPill(); return;
+  }
+  if (box._sticky && Date.now() < box._sticky && !waiting.length && !refused.length) return;
+  var stale = waiting.filter(function (e) { return e.state === 'sending' ? Date.now() - e.at > 6000 : true; });
+  if (!stale.length && !refused.length) { box.classList.remove('show'); paintPill(); return; }
+  var secs = Math.max(0, Math.round((retryAt - Date.now()) / 1000));
+  var why = (stale[0] && stale[0].error) || (refused[0] && refused[0].error) || 'Waiting for the sheet.';
+  var h = '<div class="t">Not saved: ' + (stale.length + refused.length) + ' waiting</div>';
+  h += '<div>' + esc(why) + '</div>';
+  if (stale.length) h += '<div class="sm" style="opacity:.9">Kept on this phone. ' + (secs ? 'Trying again in ' + secs + ' s.' : 'Trying now…') + ' Don\'t close this page.</div>';
+  h += (stale.length ? '<button class="btn s" onclick="flush(true)">Try now</button>' : '') + '<button class="btn s" onclick="showOutbox()">Details</button>';
+  box.innerHTML = h; box.classList.add('show'); paintPill();
+}
+function hideUnsaved() { var b = $('unsaved'); b._sticky = 0; b.classList.remove('show'); paintUnsaved(); }
+function flashSaved() { if (OUT.length) return; var s = $('saved'); s.style.display = 'block'; clearTimeout(s._h); s._h = setTimeout(function () { s.style.display = 'none'; }, 1800); paintUnsaved(); }
+function paintPill() {
+  var p = $('pill'); var n = OUT.length;
+  if (!configured()) { p.className = 'red'; p.textContent = 'Not connected to the sheet'; return; }
+  if (n && !S.online) { p.className = 'red'; p.textContent = 'Offline: ' + n + ' not saved'; return; }
+  if (n) { p.className = OUT.some(function (e) { return e.state !== 'sending'; }) ? 'red' : ''; p.textContent = OUT.some(function (e) { return e.state !== 'sending'; }) ? 'Not saved: ' + n + ' waiting' : 'Saving…'; return; }
+  if (!S.online) { p.className = ''; p.textContent = 'Offline · showing saved copy'; return; }
+  p.className = ''; p.textContent = 'Live' + (S.lastOk ? ' · ' + new Date(S.lastOk).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '');
+}
+function showOutbox() {
+  if (!OUT.length) { openModal('<h3>All changes are saved</h3><p class="mut">The page checks the sheet every 15 seconds and pulls only what changed.</p><button class="btn" onclick="closeModal()">Close</button>'); return; }
+  openModal('<h3>Not saved yet</h3><table>' + OUT.map(function (e) {
+    return '<tr><td><b>' + esc(e.label) + '</b><div class="sm mut">' + new Date(e.at).toLocaleString('en-IN') + '</div><div class="sm" style="color:var(--red)">' + esc(e.error || (e.state === 'sending' ? 'Sending…' : 'Waiting')) + '</div></td><td class="r">' +
+      (e.state === 'refused' ? '<button class="btn s d" onclick="discard(\'' + e.key + '\')">Discard</button>' : '<button class="btn s" onclick="flush(true)">Try now</button>') + '</td></tr>';
+  }).join('') + '</table><p class="sm mut">Waiting changes stay on this phone and go up by themselves. Refused ones were not saved; discard them and enter again.</p><button class="btn" onclick="closeModal()">Close</button>');
+}
+function discard(k) { OUT = OUT.filter(function (e) { return e.key !== k; }); saveOutbox(); paintUnsaved(); showOutbox(); }
+
+/* ================= indexes ================= */
+function buildIndex() {
+  var ix = { item: {}, bar: {}, lot: {}, store: {}, vendor: {}, bal: {}, byItemStore: {}, hosp: {}, levels: {} };
+  if (S.M) {
+    S.M.items.forEach(function (i) { ix.item[i.item_id] = i; });
+    S.M.barcodes.forEach(function (b) { ix.bar[b.code] = b; });
+    S.M.stores.forEach(function (s) { ix.store[s.code] = s; });
+    S.M.vendors.forEach(function (v) { ix.vendor[v.vendor_id] = v; });
+    S.M.hospitals.forEach(function (h) { ix.hosp[h.code] = h; });
+    S.M.levels.forEach(function (l) { ix.levels[l.item_id + '|' + l.store] = l; });
+  }
+  if (S.K) {
+    S.K.lots.forEach(function (l) { ix.lot[l.lot_id] = l; });
+    S.K.balances.forEach(function (b) { ix.bal[b[0] + '|' + b[1]] = b[2]; var l = ix.lot[b[1]]; if (l) { var k = l.item_id + '|' + b[0]; ix.byItemStore[k] = (ix.byItemStore[k] || 0) + b[2]; } });
+  }
+  S.ix = ix;
+}
+function roles() { return (S.me && S.me.roles) || []; }
+function hasR(r) { return roles().indexOf(r) >= 0; }
+function isMgr() { return hasR('admin') || hasR('storemgr'); }
+function myStores(kind) {
+  if (!S.M || !S.me) return [];
+  return S.M.stores.filter(function (s) {
+    if (s.type === 'TRANSIT' || s.active !== 'YES') return false;
+    var h = S.ix.hosp[s.hospital]; if (!h || h.active !== 'YES') return false;
+    if (S.me.hospital !== 'ALL' && S.me.hospital !== s.hospital) return false;
+    if (isMgr()) return true;
+    var own = S.me.stores.indexOf(s.code) >= 0;
+    if (kind === 'view' || kind === 'count') return own || hasR('auditor');
+    return own && hasR('substore');
+  });
+}
+function storeName(c) { var s = S.ix.store[c]; return s ? s.name + (S.M.hospitals.filter(function (h) { return h.active === 'YES'; }).length > 1 ? ' (' + (S.ix.hosp[s.hospital] || {}).name + ')' : '') : c; }
+function itemName(id) { var i = S.ix.item[id]; return i ? i.name : id; }
+function bal(store, lot) { return S.ix.bal[store + '|' + lot] || 0; }
+function lotsIn(store, itemId) {
+  return Object.keys(S.ix.bal).filter(function (k) { var p = k.split('|'); return p[0] === store && S.ix.bal[k] > 1e-9 && (!itemId || (S.ix.lot[p[1]] || {}).item_id === itemId); })
+    .map(function (k) { return S.ix.lot[k.split('|')[1]]; }).filter(Boolean)
+    .sort(function (a, b) { return (a.expiry || '9999') < (b.expiry || '9999') ? -1 : (a.expiry || '9999') > (b.expiry || '9999') ? 1 : (a.lot_id < b.lot_id ? -1 : 1); });
+}
+function storeOptions(list, sel) { return list.map(function (s) { return '<option value="' + s.code + '"' + (s.code === sel ? ' selected' : '') + '>' + esc(storeName(s.code)) + '</option>'; }).join(''); }
+
+/* ================= barcode reading ================= */
+var GS1_FIXED = { '00': 18, '01': 14, '02': 14, '11': 6, '12': 6, '13': 6, '15': 6, '16': 6, '17': 6, '20': 2 };
+function gs1Expiry(v) { if (!/^\d{6}$/.test(v)) return ''; var y = 2000 + Number(v.slice(0, 2)), m = Number(v.slice(2, 4)), d = Number(v.slice(4, 6)); if (m < 1 || m > 12) return ''; if (d === 0) d = new Date(Date.UTC(y, m, 0)).getUTCDate(); return y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2); }
+function parseGS1(raw) {
+  var s = String(raw || '').replace(/^\](C1|d2|Q3|e0|J1)/, ''); var out = {};
+  if (/^\(\d{2,4}\)/.test(s)) {
+    var re = /\((\d{2,4})\)([^(]*)/g, m; while ((m = re.exec(s))) out[m[1]] = m[2].replace(/\x1d/g, '');
+  } else {
+    if (!/^(01|02|17|10)\d/.test(s) || (/^\d{8,14}$/.test(s))) return null;
+    if (!(/\x1d/.test(s) || s.length > 16)) return null;
+    var i = 0, guard = 0;
+    while (i < s.length && guard++ < 20) {
+      if (s[i] === '\x1d') { i++; continue; }
+      var ai = s.substr(i, 2), len = GS1_FIXED[ai];
+      if (/^(31|32|33|34|35|36)$/.test(ai)) { ai = s.substr(i, 4); len = 6; i += 4; }
+      else if (/^(24|25|41|70|71|80|81|90|91|92|93|94|95|96|97|98|99|39|42|72|82)$/.test(ai)) { ai = s.substr(i, 3); if (/^(39|42|72|80|81|82|70|71)$/.test(s.substr(i, 2))) { ai = s.substr(i, 4); i += 4; } else i += 3; len = 0; }
+      else i += 2;
+      if (len) { out[ai] = s.substr(i, len); i += len; }
+      else { var e = s.indexOf('\x1d', i); if (e < 0) e = s.length; out[ai] = s.slice(i, e); i = e; }
+    }
+  }
+  if (!out['01'] && !out['02']) return null;
+  return { gtin: out['01'] || out['02'], batch: (out['10'] || '').slice(0, 20), expiry: gs1Expiry(out['17'] || ''), serial: out['21'] || '' };
+}
+function normCode(c) { c = String(c || '').replace(/[\u0000-\u001c\u001e\u001f]/g, '').trim(); if (/^\d{8,14}$/.test(c)) c = c.replace(/^0+/, ''); return c; }
+/* what does this code point to? */
+function resolveCode(raw) {
+  var c = String(raw || '').trim(); if (!c) return null;
+  var m = c.match(/^CC-?(L-?\d{3,})$/i) || c.match(/^(L-\d{3,})$/i);
+  if (m) { var id = m[1].toUpperCase().replace(/^L-?/, 'L-'); var lot = S.ix.lot[id]; return lot ? { kind: 'lot', lot: lot, item: S.ix.item[lot.item_id], code: c } : { kind: 'lostlot', id: id, code: c }; }
+  var mi = c.match(/^CC-?(I-?\d{3,})$/i) || c.match(/^(I-\d{3,})$/i);
+  if (mi) { var iid = mi[1].toUpperCase().replace(/^I-?/, 'I-'); var it = S.ix.item[iid]; if (it) return { kind: 'item', item: it, pack: 1, code: c }; }
+  var g = parseGS1(c);
+  var look = g ? normCode(g.gtin) : normCode(c);
+  var b = S.ix.bar[look] || S.ix.bar[c];
+  if (b && S.ix.item[b.item_id]) return { kind: 'item', item: S.ix.item[b.item_id], pack: Number(b.pack_qty) || 1, gs1: g, code: look };
+  return { kind: 'unknown', code: look, gs1: g };
+}
+function scanBox(id, ph) { return '<div class="row noprint"><input id="' + id + '" class="scan" placeholder="' + esc(ph || 'Scan barcode or type item code, then Enter') + '" autocomplete="off" enterkeyhint="go"><button class="btn" onclick="openCamera(\'' + id + '\')" style="flex:0 0 auto">📷 Camera</button></div>'; }
+function bindScan(id, fn) {
+  var el = $(id); if (!el) return;
+  el.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); var v = el.value; el.value = ''; if (v.trim()) fn(v); }
+  });
+  el.focus({ preventScroll: true });
+}
+/* camera scanning: native reader where the browser has one, otherwise a small library loaded only when needed */
+var CAM = null;
+function openCamera(target) {
+  openModal('<h3>Point the camera at the barcode</h3><div id="cam"><video id="camv" playsinline muted></video><div id="camlib"></div></div><p class="sm mut" id="camMsg">Starting camera…</p><button class="btn" onclick="closeModal()">Close</button>');
+  var done = function (code) { stopCamera(); closeModal(); var el = $(target); if (el) { el.value = code; el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); } };
+  if ('BarcodeDetector' in window) {
+    var det; try { det = new BarcodeDetector({ formats: ['code_128', 'ean_13', 'ean_8', 'upc_a', 'qr_code', 'data_matrix', 'itf', 'code_39'] }); } catch (e) { det = null; }
+    if (det) {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (st) {
+        var v = $('camv'); v.srcObject = st; v.play(); CAM = { stream: st }; $('camMsg').textContent = 'Hold steady about 15 cm away.';
+        var tick = function () { if (!CAM) return; det.detect(v).then(function (r) { if (r && r[0]) done(r[0].rawValue); else CAM.t = setTimeout(tick, 250); }, function () { CAM.t = setTimeout(tick, 400); }); };
+        tick();
+      }, function () { $('camMsg').textContent = 'The camera could not start. Allow camera access for this page, or use a scanner.'; });
+      return;
+    }
+  }
+  $('camv').style.display = 'none';
+  loadScript(CAM_LIB.src, CAM_LIB.sri).then(function () {
+    var L = window.__Html5QrcodeLibrary__; if (!L) throw new Error('x');
+    var q = new L.Html5Qrcode('camlib'); CAM = { lib: q };
+    q.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 260, height: 160 } }, function (txt) { done(txt); }, function () {}).then(function () { $('camMsg').textContent = 'Hold steady about 15 cm away.'; }, function () { $('camMsg').textContent = 'The camera could not start. Allow camera access for this page, or use a scanner.'; });
+  }).catch(function () { $('camMsg').textContent = 'The camera reader could not load. Use a scanner or type the code.'; });
+}
+function stopCamera() { if (!CAM) return; var c = CAM; CAM = null; clearTimeout(c.t); if (c.stream) c.stream.getTracks().forEach(function (t) { t.stop(); }); if (c.lib) { try { c.lib.stop().catch(function () {}); } catch (e) {} } }
+var loaded = {};
+function loadScript(src, sri) { if (loaded[src]) return loaded[src]; loaded[src] = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; if (sri) { s.integrity = sri; s.crossOrigin = 'anonymous'; } s.onload = res; s.onerror = function () { delete loaded[src]; rej(); }; document.head.appendChild(s); }); return loaded[src]; }
+
+/* unknown barcode: store manager links it once to an item */
+function askLink(res, then) {
+  if (!isMgr()) { toast('This barcode is not linked to any item yet. Ask the store manager to link it.', 4500); return; }
+  var g = res.gs1;
+  openModal('<h3>New barcode</h3><p class="mut">Code <b>' + esc(res.code) + '</b> is not linked to an item yet. Pick the item it belongs to. You only do this once.</p>' +
+    (g ? '<div class="okbox">Read from the barcode: ' + (g.batch ? 'batch ' + esc(g.batch) + ' · ' : '') + (g.expiry ? 'expiry ' + fmtDay(g.expiry) : '') + '</div>' : '') +
+    '<label class="f">Item<input id="lkItem" list="dlItems" placeholder="Type to search"></label>' + itemDatalist() +
+    '<div class="row" style="margin-top:8px"><label class="f">One scan of this code counts as<input id="lkPack" type="number" min="1" value="1"></label><span class="sm mut" style="flex:2 1 200px">Use more than 1 when the barcode is on a box, for example 10 for a box of 10.</span></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn p" id="lkSave">Link and add</button><button class="btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="closeModal();go(\'masters\');S.drafts.mastersTab=\'items\';render()">Add a new item</button></div><div id="lkErr"></div>');
+  $('lkItem').focus();
+  $('lkSave').onclick = function () {
+    var it = pickItem($('lkItem').value); if (!it) { $('lkErr').innerHTML = '<div class="errbox">Pick an item from the list.</div>'; return; }
+    var pack = Number($('lkPack').value) || 1; var btn = $('lkSave'); btn.disabled = true; btn.textContent = 'Saving…';
+    save('barcode_link', { code: res.code, item_id: it.item_id, pack_qty: pack, kind: g ? 'GS1' : 'MAKER' }, 'Link barcode to ' + it.name).then(function () {
+      S.M.barcodes.push({ code: res.code, item_id: it.item_id, pack_qty: String(pack) }); buildIndex(); closeModal();
+      then({ kind: 'item', item: it, pack: pack, gs1: g, code: res.code });
+    }, function (e) { btn.disabled = false; btn.textContent = 'Link and add'; $('lkErr').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+  };
+}
+function itemDatalist() { return '<datalist id="dlItems">' + (S.M ? S.M.items.filter(function (i) { return i.active === 'YES'; }).map(function (i) { return '<option value="' + esc(i.name + ' · ' + i.item_id) + '">'; }).join('') : '') + '</datalist>'; }
+function pickItem(v) { v = String(v || '').trim(); if (!v) return null; var m = v.match(/(I-\d+)\s*$/); if (m && S.ix.item[m[1]]) return S.ix.item[m[1]]; var lc = v.toLowerCase(); return S.M.items.filter(function (i) { return i.active === 'YES' && i.name.toLowerCase() === lc; })[0] || null; }
+
+/* ================= sign-in ================= */
+function signOutLocal(msg) {
+  S.token = ''; localStorage.removeItem(LS.tok); S.me = null; S.view = 'login'; render(); if (msg) toast(msg, 5000);
+}
+function viewLogin() {
+  var h = '<div class="login card"><h3>Sign in</h3>';
+  if (!configured()) h += '<div class="warnbox">This page is not connected to its sheet yet. Paste the web app address (it ends in /exec).</div><label class="f">Web app address<input id="apiIn" placeholder="https://script.google.com/macros/s/…/exec"></label><button class="btn" style="margin:8px 0" onclick="setApi()">Connect</button>';
+  h += '<div class="stack"><label class="f">Mobile<input id="lgM" inputmode="numeric" maxlength="10" autocomplete="username"></label><label class="f">PIN<input id="lgP" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"></label>' +
+    '<button class="btn p" id="lgB" style="width:100%">Sign in</button><div id="lgE"></div><p class="sm mut">Forgot your PIN? Ask the admin to set a new one.</p></div></div>';
+  return h;
+}
+function setApi() { var v = $('apiIn').value.trim(); if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)) { toast('That address should start with https://script.google.com/macros/s/ and end in /exec'); return; } localStorage.setItem(LS.api, v); render(); }
+function bindLogin() {
+  var go2 = function () {
+    var m = $('lgM').value.replace(/\D/g, ''), p = $('lgP').value; var b = $('lgB');
+    if (m.length !== 10 || p.length < 4) { $('lgE').innerHTML = '<div class="errbox">Enter your 10-digit mobile and PIN.</div>'; return; }
+    b.disabled = true; b.textContent = 'Signing in…';
+    post({ action: 'login', mobile: m, pin: p }, 25000).then(function (j) {
+      if (!j.ok) { b.disabled = false; b.textContent = 'Sign in'; $('lgE').innerHTML = '<div class="errbox">' + esc(j.error) + '</div>'; return; }
+      S.token = j.token; localStorage.setItem(LS.tok, j.token); S.me = j.user; S.view = 'home';
+      if (S.me && S.M && localStorage.getItem('ccs_last_user') !== S.me.user_id) { S.M = null; S.K = null; S.users = null; S.revs = {}; }
+      localStorage.setItem('ccs_last_user', S.me.user_id);
+      $('main').innerHTML = '<div class="empty">Loading…</div>';
+      refresh(true).then(function () { render(); flush(true); });
+    }, function (e) { b.disabled = false; b.textContent = 'Sign in'; $('lgE').innerHTML = '<div class="errbox">' + esc(e.error || 'Could not reach the sheet.') + '</div>'; });
+  };
+  $('lgB').onclick = go2; $('lgP').addEventListener('keydown', function (e) { if (e.key === 'Enter') go2(); });
+}
+
+/* ================= navigation ================= */
+function navList() {
+  if (!S.me) return [];
+  var n = [['home', 'Home']];
+  if (isMgr()) n.push(['receive', 'Receive']);
+  if (myStores('move_from').length) n.push(['move', 'Issue / return']);
+  if (myStores('accept').length) n.push(['incoming', 'Incoming']);
+  if (myStores('use').length) n.push(['use', 'Use on patient']);
+  n.push(['stock', 'Stock']);
+  if (myStores('count').length) n.push(['count', 'Count']);
+  if (myStores('writeoff').length) n.push(['writeoff', 'Write-off']);
+  if (isMgr()) n.push(['approvals', 'Approvals']);
+  if (isMgr() || hasR('substore')) n.push(['labels', 'Labels']);
+  n.push(['reports', 'Reports']);
+  if (isMgr()) n.push(['masters', 'Masters']);
+  return n;
+}
+function incomingList() { var mine = myStores('accept').map(function (s) { return s.code; }); return ((S.K && S.K.txns) || []).filter(function (t) { return t.type === 'MOVE' && t.status === 'IN_TRANSIT' && mine.indexOf(t.to_store) >= 0; }); }
+function approvalList() { return ((S.K && S.K.txns) || []).filter(function (t) { return t.status === 'PENDING' && t.by !== S.me.user_id && ((t.type === 'WRITEOFF' && hasR('admin')) || (t.type === 'COUNT' && isMgr())); }); }
+function paintNav() {
+  var counts = { incoming: incomingList().length, approvals: S.me ? approvalList().length : 0 };
+  $('nav').innerHTML = navList().map(function (n) { return '<button class="' + (S.view === n[0] ? 'on' : '') + '" onclick="go(\'' + n[0] + '\')">' + n[1] + (counts[n[0]] ? '<span class="dot">' + counts[n[0]] + '</span>' : '') + '</button>'; }).join('');
+  if (S.me) { $('who').style.display = ''; $('who').textContent = S.me.name; var hs = S.M ? S.M.hospitals.filter(function (h) { return h.active === 'YES' && (S.me.hospital === 'ALL' || S.me.hospital === h.code); }).map(function (h) { return h.name; }) : []; $('hosp').textContent = hs.join(', '); }
+  else { $('who').style.display = 'none'; $('hosp').textContent = ''; }
+}
+function go(v) { S.view = v; S.pendingRender = false; render(); window.scrollTo(0, 0); }
+var VIEWS = {};
+function render() {
+  paintNav(); paintPill();
+  if (!S.token || !S.me) { $('main').innerHTML = viewLogin(); bindLogin(); return; }
+  if (!S.M || !S.K) { $('main').innerHTML = '<div class="empty">Loading…</div>'; return; }
+  var v = VIEWS[S.view] || VIEWS.home;
+  if (!navList().some(function (n) { return n[0] === S.view; }) && S.view !== 'me') { S.view = 'home'; v = VIEWS.home; }
+  $('main').innerHTML = v.html();
+  if (v.bind) v.bind();
+}
+
+/* ================= stock helpers ================= */
+function stockRows(storeCodes) {
+  var out = [];
+  Object.keys(S.ix.bal).forEach(function (k) {
+    var p = k.split('|'), q = S.ix.bal[k]; if (q <= 1e-9 || storeCodes.indexOf(p[0]) < 0) return;
+    var lot = S.ix.lot[p[1]]; if (!lot) return; var it = S.ix.item[lot.item_id] || { name: lot.item_id, unit: '' };
+    out.push({ store: p[0], lot: lot, item: it, qty: q, value: q * Number(lot.rate || 0) });
+  });
+  return out.sort(function (a, b) { return a.item.name.localeCompare(b.item.name) || (a.lot.expiry || '9').localeCompare(b.lot.expiry || '9'); });
+}
+function expiryTag(e) {
+  if (!e) return '<span class="tag">no expiry</span>';
+  var t = todayStr(); if (e <= t) return '<span class="tag rd">expired ' + fmtDay(e) + '</span>';
+  if (e <= dayAdd(t, 90)) return '<span class="tag a">' + fmtDay(e) + '</span>';
+  return '<span class="tag">' + fmtDay(e) + '</span>';
+}
+function belowMin(storeCodes) {
+  var out = [];
+  S.M.levels.forEach(function (l) {
+    if (storeCodes.indexOf(l.store) < 0 || l.min === '' || l.min == null) return;
+    var it = S.ix.item[l.item_id]; if (!it || it.active !== 'YES') return;
+    var have = S.ix.byItemStore[l.item_id + '|' + l.store] || 0;
+    if (have < Number(l.min)) out.push({ item: it, store: l.store, have: have, min: Number(l.min), max: l.max === '' ? '' : Number(l.max), order: l.max === '' ? Number(l.min) - have : Number(l.max) - have });
+  });
+  return out;
+}
+
+/* ================= HOME ================= */
+VIEWS.home = {
+  html: function () {
+    var stores = myStores('view').map(function (s) { return s.code; });
+    var rows = stockRows(stores); var t = todayStr(), soon = dayAdd(t, 90);
+    var value = rows.reduce(function (s, r) { return s + r.value; }, 0);
+    var near = rows.filter(function (r) { return r.lot.expiry && r.lot.expiry > t && r.lot.expiry <= soon; });
+    var exp = rows.filter(function (r) { return r.lot.expiry && r.lot.expiry <= t; });
+    var low = belowMin(stores); var inc = incomingList(); var appr = isMgr() ? approvalList() : [];
+    var transit = (S.K.txns || []).filter(function (x) { return x.type === 'MOVE' && x.status === 'IN_TRANSIT'; });
+    var h = '<div class="tiles">';
+    h += tile('Stock value', money(value), '', "go('stock')");
+    h += tile('Expiring in 90 days', near.length + ' · ' + money(near.reduce(function (s, r) { return s + r.value; }, 0)), near.length ? 'warn' : '', "S.drafts.stockFilter='near';go('stock')");
+    h += tile('Expired, still on shelf', exp.length, exp.length ? 'bad' : '', "S.drafts.stockFilter='expired';go('stock')");
+    h += tile('Below minimum', low.length, low.length ? 'warn' : '', "S.drafts.stockFilter='low';go('stock')");
+    if (myStores('accept').length) h += tile('Incoming to accept', inc.length, inc.length ? 'warn' : '', "go('incoming')");
+    if (isMgr()) h += tile('Waiting for approval', appr.length, appr.length ? 'warn' : '', "go('approvals')");
+    h += tile('In transit', transit.length, '', isMgr() ? "go('reports')" : '');
+    h += '</div>';
+    if (inc.length) h += '<div class="card"><h3>Incoming to accept</h3>' + inc.map(function (x) { return '<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><div style="flex:3 1 220px"><b>' + x.txn_id + '</b> from ' + esc(storeName(x.from_store)) + ' <span class="sm mut">· ' + fmtTime(x.at) + ' · ' + JSON.parse(x.lines_json || '[]').length + ' items</span></div><button class="btn s p" onclick="openAccept(\'' + x.txn_id + '\')">Check and accept</button></div>'; }).join('') + '</div>';
+    if (appr.length) h += '<div class="card"><h3>Waiting for your approval</h3>' + appr.map(apprRow).join('') + '</div>';
+    if (exp.length || near.length) h += '<div class="card"><h3>Use first: expiring soonest</h3><table><tr><th>Item</th><th>Batch</th><th>Expiry</th><th>Store</th><th class="r">Qty</th></tr>' + exp.concat(near).sort(function (a, b) { return a.lot.expiry.localeCompare(b.lot.expiry); }).slice(0, 12).map(function (r) { return '<tr><td>' + esc(r.item.name) + '</td><td>' + esc(r.lot.batch || '—') + '</td><td>' + expiryTag(r.lot.expiry) + '</td><td>' + esc(storeName(r.store)) + '</td><td class="r">' + qty(r.qty) + '</td></tr>'; }).join('') + '</table></div>';
+    if (!rows.length && !inc.length) h += '<div class="card"><h3>Welcome</h3><p class="mut">No stock yet.' + (isMgr() ? ' Start in Masters (items, barcodes, vendors), then use Receive. For stock already on the shelf, use Receive with "Opening stock".' : ' Stock appears here once the main store issues it to your store.') + '</p></div>';
+    return h;
+  }
+};
+function tile(l, n, cls, click) { return '<div class="tile ' + (cls || '') + '"' + (click ? ' onclick="' + click + '"' : '') + '><div class="n">' + n + '</div><div class="l">' + l + '</div></div>'; }
+
+/* ================= RECEIVE ================= */
+function rcvDraft() { if (!S.drafts.rcv) S.drafts.rcv = { store: '', doc_type: 'Bill', vendor_id: '', doc_no: '', doc_date: todayStr(), repeat: false, lines: [], note: '' }; return S.drafts.rcv; }
+VIEWS.receive = {
+  html: function () {
+    var d = rcvDraft(); var stores = myStores('receive').filter(function (s) { return true; });
+    if (!d.store) { var main = stores.filter(function (s) { return s.type === 'MAIN'; })[0] || stores[0]; d.store = main ? main.code : ''; }
+    var vendors = S.M.vendors.filter(function (v) { return v.active === 'YES' && v.type !== 'Service'; });
+    var h = '<div class="card"><h3>Receive goods</h3>';
+    h += '<div class="row"><label class="f">Into store<select id="rStore">' + storeOptions(stores, d.store) + '</select></label>' +
+      '<label class="f">Document<select id="rType"><option value="Bill"' + (d.doc_type === 'Bill' ? ' selected' : '') + '>Bill</option><option value="Challan"' + (d.doc_type === 'Challan' ? ' selected' : '') + '>Delivery challan</option><option value="Opening"' + (d.doc_type === 'Opening' ? ' selected' : '') + '>Opening stock (go-live)</option></select></label></div>';
+    if (d.doc_type !== 'Opening') h += '<div class="row" style="margin-top:8px"><label class="f">Vendor<select id="rVendor"><option value="">— pick vendor —</option>' + vendors.map(function (v) { return '<option value="' + v.vendor_id + '"' + (v.vendor_id === d.vendor_id ? ' selected' : '') + '>' + esc(v.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="f">' + (d.doc_type === 'Bill' ? 'Bill' : 'Challan') + ' number<input id="rNo" value="' + esc(d.doc_no) + '"></label><label class="f">Date<input id="rDate" type="date" max="' + todayStr() + '" value="' + esc(d.doc_date) + '"></label></div>' +
+      (vendors.length ? '' : '<div class="warnbox">No vendors yet. Add them in Masters.</div>') +
+      '<label class="sm" style="display:block;margin-top:6px"><input type="checkbox" id="rRep" style="width:auto"' + (d.repeat ? ' checked' : '') + '> Second part of a document already received</label>';
+    else h += '<div class="warnbox">Opening stock is for what is already on the shelf at go-live. Enter batch, expiry and rate so stock value and expiry alerts are right.</div>';
+    h += '</div><div class="card"><h3>Scan or add items</h3>' + scanBox('rScan', 'Scan each box or pack; each scan adds to the count') +
+      '<div class="row" style="margin-top:8px"><input id="rAdd" list="dlItems" placeholder="…or type the item name"><button class="btn" id="rAddB" style="flex:0 0 auto">Add</button></div>' + itemDatalist();
+    if (!d.lines.length) h += '<p class="empty">Nothing added yet. Count by scanning: received quantity starts at 0.</p>';
+    else {
+      h += '<div style="overflow-x:auto"><table class="lines"><tr><th>Item</th><th style="width:80px">Received</th><th style="width:80px">On bill</th><th style="width:110px">Batch</th><th style="width:140px">Expiry</th><th style="width:90px">Rate / unit</th><th style="width:80px">MRP</th><th></th></tr>';
+      d.lines.forEach(function (l, i) {
+        var it = S.ix.item[l.item_id] || {};
+        h += '<tr><td><b>' + esc(it.name) + '</b><div class="sm mut">' + esc(it.unit || '') + (it.batch_tracked === 'YES' ? ' · batch needed' : '') + (it.expiry_tracked === 'YES' ? ' · expiry needed' : '') + '</div></td>' +
+          '<td><input type="number" min="0" step="any" data-i="' + i + '" data-k="qty" value="' + esc(l.qty) + '"></td><td><input type="number" min="0" step="any" data-i="' + i + '" data-k="billed" value="' + esc(l.billed) + '"></td>' +
+          '<td><input data-i="' + i + '" data-k="batch" value="' + esc(l.batch) + '"></td><td><input type="date" data-i="' + i + '" data-k="expiry" value="' + esc(l.expiry) + '"></td>' +
+          '<td><input type="number" min="0" step="any" data-i="' + i + '" data-k="rate" value="' + esc(l.rate) + '"></td><td><input type="number" min="0" step="any" data-i="' + i + '" data-k="mrp" value="' + esc(l.mrp) + '"></td>' +
+          '<td><button class="btn s d" onclick="rcvDel(' + i + ')">✕</button></td></tr>';
+      });
+      h += '</table></div>';
+      var tot = d.lines.reduce(function (s, l) { return s + (Number(l.qty) || 0) * (Number(l.rate) || 0); }, 0);
+      h += '<div class="row" style="margin-top:8px"><input id="rNote" placeholder="Note (short, damaged, anything odd)" value="' + esc(d.note) + '" style="flex:3 1 260px"><span class="b r" style="flex:1 1 120px">Value ' + money(tot) + '</span></div>';
+    }
+    h += '<div id="rMsg"></div><div class="row" style="margin-top:10px"><button class="btn p" id="rSave"' + (d.lines.length ? '' : ' disabled') + '>Save receipt</button><button class="btn" onclick="if(confirm(\'Clear this receipt?\')){S.drafts.rcv=null;render()}">Clear</button></div></div>';
+    return h;
+  },
+  bind: function () {
+    var d = rcvDraft();
+    $('rStore').onchange = function () { d.store = this.value; };
+    $('rType').onchange = function () { d.doc_type = this.value; render(); };
+    if ($('rVendor')) { $('rVendor').onchange = function () { d.vendor_id = this.value; }; $('rNo').oninput = function () { d.doc_no = this.value; }; $('rDate').onchange = function () { d.doc_date = this.value; }; $('rRep').onchange = function () { d.repeat = this.checked; }; }
+    if ($('rNote')) $('rNote').oninput = function () { d.note = this.value; };
+    document.querySelectorAll('.lines input').forEach(function (el) { el.oninput = function () { d.lines[Number(el.dataset.i)][el.dataset.k] = el.value; }; });
+    bindScan('rScan', function (code) { var r = resolveCode(code); handleRcvScan(r); });
+    $('rAddB').onclick = function () { var it = pickItem($('rAdd').value); if (!it) { toast('Pick an item from the list.'); return; } rcvAdd(it, 0, null); };
+    $('rSave').onclick = rcvSave;
+  }
+};
+function handleRcvScan(r) {
+  if (!r) return;
+  if (r.kind === 'lot') { rcvAdd(r.item, 1, { batch: r.lot.batch, expiry: r.lot.expiry, rate: r.lot.rate, mrp: r.lot.mrp }); return; }
+  if (r.kind === 'item') { rcvAdd(r.item, r.pack, r.gs1); return; }
+  if (r.kind === 'lostlot') { toast('Batch label ' + r.id + ' is not known here.'); return; }
+  askLink(r, function (x) { rcvAdd(x.item, x.pack, x.gs1); });
+}
+function rcvAdd(it, n, info) {
+  var d = rcvDraft(); var batch = info && info.batch ? String(info.batch).toUpperCase() : '', exp = info && info.expiry || '';
+  var line = d.lines.filter(function (l) { return l.item_id === it.item_id && (!batch || l.batch === batch) && (!exp || l.expiry === exp); })[0];
+  if (!line) {
+    var last = S.K.lots.filter(function (l) { return l.item_id === it.item_id; }).sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; })[0];
+    line = { item_id: it.item_id, qty: 0, billed: '', batch: batch, expiry: exp, rate: info && info.rate != null && info.rate !== '' ? info.rate : (last ? last.rate : ''), mrp: info && info.mrp || (last ? last.mrp : '') };
+    d.lines.push(line);
+  }
+  line.qty = Math.round(((Number(line.qty) || 0) + (Number(n) || 0)) * 1000) / 1000;
+  render(); toast(it.name + (n ? ': ' + qty(line.qty) + ' counted' : ' added'), 1500);
+}
+function rcvDel(i) { rcvDraft().lines.splice(i, 1); render(); }
+function rcvSave() {
+  var d = rcvDraft(); var msg = $('rMsg'); var errs = [];
+  if (d.doc_type !== 'Opening') { if (!d.vendor_id) errs.push('Pick the vendor.'); if (!d.doc_no.trim()) errs.push('Enter the document number.'); }
+  d.lines.forEach(function (l, i) {
+    var it = S.ix.item[l.item_id] || {}; var n = it.name || ('Line ' + (i + 1));
+    if (!(Number(l.qty) > 0)) errs.push(n + ': received is 0. Scan or type what came.');
+    if (it.batch_tracked === 'YES' && !String(l.batch).trim()) errs.push(n + ': batch is needed.');
+    if (it.expiry_tracked === 'YES' && !l.expiry) errs.push(n + ': expiry is needed.');
+    if (l.rate === '' || !(Number(l.rate) >= 0)) errs.push(n + ': enter the rate (0 if free).');
+  });
+  if (errs.length) { msg.innerHTML = '<div class="errbox">' + errs.map(esc).join('<br>') + '</div>'; return; }
+  var b = $('rSave'); b.disabled = true; b.textContent = 'Saving…';
+  var payload = { store: d.store, doc_type: d.doc_type, vendor_id: d.doc_type === 'Opening' ? '' : d.vendor_id, doc_no: d.doc_type === 'Opening' ? '' : d.doc_no.trim(), doc_date: d.doc_type === 'Opening' ? '' : d.doc_date, allow_repeat_doc: d.repeat, note: d.note,
+    lines: d.lines.map(function (l) { return { item_id: l.item_id, qty: Number(l.qty), billed: l.billed === '' ? '' : Number(l.billed), batch: l.batch, expiry: l.expiry, rate: Number(l.rate), mrp: l.mrp === '' ? '' : Number(l.mrp) }; }) };
+  save('grn', payload, (d.doc_type === 'Opening' ? 'Opening stock' : 'Receipt ' + d.doc_no) + ' (' + d.lines.length + ' items)').then(function (j) {
+    S.drafts.rcv = null; S.drafts.lastGrn = j;
+    render();
+    var warn = (j.short_expiry && j.short_expiry.length ? '<div class="warnbox">' + j.short_expiry.length + ' batch(es) expire within 90 days. Use them first.</div>' : '') + (j.over ? '<div class="warnbox">More received than billed on ' + j.over + ' line(s). This is logged.</div>' : '') + (j.short ? '<div class="warnbox">Less received than billed on ' + j.short + ' line(s). This is logged.</div>' : '');
+    openModal('<h3>Saved as ' + esc(j.txn_id) + '</h3><div class="okbox">The sheet confirmed ' + j.lines.length + ' line(s).</div>' + warn + '<p class="mut">Print batch labels for packs that have no barcode of their own, or loose units.</p><div class="row"><button class="btn p" onclick="closeModal();labelsFor(S.drafts.lastGrn.lines)">Print batch labels</button><button class="btn" onclick="closeModal()">Done</button></div>');
+  }, function (e) {
+    var bb = $('rSave'); if (bb) { bb.disabled = false; bb.textContent = 'Save receipt'; }
+    if (e.dup_doc && $('rRep')) { $('rMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; return; }
+    if ($('rMsg')) $('rMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>';
+  });
+}
+
+/* ================= MOVE (issue / return) ================= */
+function mvDraft() { if (!S.drafts.mv) S.drafts.mv = { from: '', to: '', dept: '', reqBy: '', lines: [], note: '' }; return S.drafts.mv; }
+VIEWS.move = {
+  html: function () {
+    var d = mvDraft(); var froms = myStores('move_from');
+    if (!d.from || !froms.some(function (s) { return s.code === d.from; })) { var mn = froms.filter(function (s) { return s.type === 'MAIN'; })[0] || froms[0]; d.from = mn ? mn.code : ''; }
+    var fs = S.ix.store[d.from] || {};
+    var tos = S.M.stores.filter(function (s) { return s.active === 'YES' && s.type !== 'TRANSIT' && s.code !== d.from && s.hospital === fs.hospital && (isMgr() || s.type === 'MAIN'); });
+    if (!d.to || !tos.some(function (s) { return s.code === d.to; })) d.to = tos[0] ? tos[0].code : '';
+    var depts = S.M.departments.filter(function (x) { return x.active === 'YES' && x.hospital === fs.hospital; });
+    var h = '<div class="card"><h3>' + (fs.type === 'MAIN' ? 'Issue to a store' : 'Return to main store') + '</h3><div class="row"><label class="f">From<select id="mFrom">' + storeOptions(froms, d.from) + '</select></label><label class="f">To<select id="mTo">' + storeOptions(tos, d.to) + '</select></label></div>';
+    if (fs.type === 'MAIN') h += '<div class="row" style="margin-top:8px"><label class="f">Department<select id="mDept"><option value="">—</option>' + depts.map(function (x) { return '<option' + (x.name === d.dept ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></label><label class="f">Asked by<input id="mReq" value="' + esc(d.reqBy) + '" placeholder="Staff name"></label></div>';
+    h += '<p class="sm mut">The receiving store checks and accepts. Until then the stock shows as in transit.</p></div>';
+    h += '<div class="card"><h3>Scan or add items</h3>' + scanBox('mScan', 'Scan the batch label or the pack barcode') + '<div class="row" style="margin-top:8px"><input id="mAdd" list="dlItems" placeholder="…or type the item name"><button class="btn" id="mAddB" style="flex:0 0 auto">Add</button></div>' + itemDatalist();
+    h += lotLinesTable(d, d.from, 'mv');
+    h += '<div class="row" style="margin-top:8px"><input id="mNote" placeholder="Note" value="' + esc(d.note) + '"></div><div id="mMsg"></div><div class="row" style="margin-top:10px"><button class="btn p" id="mSave"' + (d.lines.length && d.to ? '' : ' disabled') + '>Send</button><button class="btn" onclick="S.drafts.mv=null;render()">Clear</button></div></div>';
+    return h;
+  },
+  bind: function () {
+    var d = mvDraft();
+    $('mFrom').onchange = function () { d.from = this.value; d.lines = []; render(); };
+    $('mTo').onchange = function () { d.to = this.value; };
+    if ($('mDept')) { $('mDept').onchange = function () { d.dept = this.value; }; $('mReq').oninput = function () { d.reqBy = this.value; }; }
+    $('mNote').oninput = function () { d.note = this.value; };
+    bindLotLines(d, d.from, 'mv');
+    bindScan('mScan', function (c) { addLotScan(d, d.from, c); });
+    $('mAddB').onclick = function () { var it = pickItem($('mAdd').value); if (!it) { toast('Pick an item from the list.'); return; } addLotItem(d, d.from, it, 1); };
+    $('mSave').onclick = function () {
+      var err = checkLotLines(d, d.from); if (err) { $('mMsg').innerHTML = '<div class="errbox">' + esc(err) + '</div>'; return; }
+      var skipped = d.lines.filter(function (l) { return l.fefo_skip; }).map(function (l) { return itemName(l.item_id) + ' ' + l.lot_id; }).join('; ');
+      var b = this; b.disabled = true; b.textContent = 'Sending…';
+      save('move', { from_store: d.from, to_store: d.to, department: d.dept, requested_by: d.reqBy, note: d.note, fefo_skipped: skipped, lines: d.lines.map(function (l) { return { lot_id: l.lot_id, qty: Number(l.qty) }; }) }, 'Send to ' + storeName(d.to)).then(function (j) {
+        S.drafts.mv = null; render(); openModal('<h3>Sent as ' + esc(j.txn_id) + '</h3><div class="okbox">The sheet confirmed it. The receiving store now sees it under Incoming and accepts it there.</div><button class="btn" onclick="closeModal()">Done</button>');
+      }, function (e) { b.disabled = false; b.textContent = 'Send'; if ($('mMsg')) $('mMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+    };
+  }
+};
+/* shared line table for lot-based actions (move, use, write-off) */
+function lotLinesTable(d, store, tag) {
+  if (!d.lines.length) return '<p class="empty">Nothing added yet.</p>';
+  var h = '<div style="overflow-x:auto"><table class="lines"><tr><th>Item</th><th>Batch</th><th class="r">In store</th><th style="width:90px">Qty</th><th></th></tr>';
+  d.lines.forEach(function (l, i) {
+    var it = S.ix.item[l.item_id] || {}; var lots = lotsIn(store, l.item_id); var have = bal(store, l.lot_id);
+    var first = lots[0];
+    h += '<tr><td><b>' + esc(it.name) + '</b><div class="sm mut">' + esc(it.unit || '') + '</div></td><td><select data-i="' + i + '" data-k="lot" data-t="' + tag + '">' + lots.map(function (x) { return '<option value="' + x.lot_id + '"' + (x.lot_id === l.lot_id ? ' selected' : '') + '>' + esc((x.batch || 'no batch') + ' · ' + (x.expiry ? fmtDay(x.expiry) : 'no expiry') + ' · ' + qty(bal(store, x.lot_id))) + '</option>'; }).join('') + '</select>' +
+      (first && first.lot_id !== l.lot_id && first.expiry && first.expiry < (S.ix.lot[l.lot_id] || {}).expiry ? '<div class="sm" style="color:var(--amb)">An earlier-expiring batch (' + esc(first.batch || first.lot_id) + ') is in this store. Use that first if you can.</div>' : '') + '</td>' +
+      '<td class="r">' + qty(have) + '</td><td><input type="number" min="0" step="any" data-i="' + i + '" data-k="qty" data-t="' + tag + '" value="' + esc(l.qty) + '"></td><td><button class="btn s d" data-del="' + i + '" data-t="' + tag + '">✕</button></td></tr>';
+  });
+  return h + '</table></div>';
+}
+function bindLotLines(d, store, tag) {
+  document.querySelectorAll('[data-t="' + tag + '"]').forEach(function (el) {
+    if (el.dataset.del !== undefined) { el.onclick = function () { d.lines.splice(Number(el.dataset.del), 1); render(); }; return; }
+    var i = Number(el.dataset.i);
+    if (el.dataset.k === 'qty') el.oninput = function () { d.lines[i].qty = el.value; };
+    if (el.dataset.k === 'lot') el.onchange = function () { var lots = lotsIn(store, d.lines[i].item_id); d.lines[i].lot_id = el.value; d.lines[i].fefo_skip = lots[0] && lots[0].lot_id !== el.value && lots[0].expiry && lots[0].expiry < (S.ix.lot[el.value] || {}).expiry; render(); };
+  });
+}
+function addLotScan(d, store, code) {
+  var r = resolveCode(code); if (!r) return;
+  if (r.kind === 'lot') {
+    if (bal(store, r.lot.lot_id) <= 1e-9) { toast(r.item.name + ' batch ' + (r.lot.batch || r.lot.lot_id) + ' is not in ' + storeName(store) + '.', 4000); return; }
+    var lots = lotsIn(store, r.lot.item_id); var ex = d.lines.filter(function (l) { return l.lot_id === r.lot.lot_id; })[0];
+    if (ex) ex.qty = (Number(ex.qty) || 0) + 1; else d.lines.push({ item_id: r.lot.item_id, lot_id: r.lot.lot_id, qty: 1, fefo_skip: lots[0] && lots[0].lot_id !== r.lot.lot_id && lots[0].expiry && lots[0].expiry < r.lot.expiry });
+    render(); return;
+  }
+  if (r.kind === 'item') { addLotItem(d, store, r.item, r.pack, r.gs1); return; }
+  if (r.kind === 'lostlot') { toast('Batch label ' + r.id + ' is not known here.'); return; }
+  toast('This barcode is not linked to any item yet. Link it in Receive or Masters first.', 4500);
+}
+function addLotItem(d, store, it, n, g) {
+  var lots = lotsIn(store, it.item_id);
+  if (!lots.length) { toast(it.name + ' has no stock in ' + storeName(store) + '.', 4000); return; }
+  var pick = lots[0];
+  if (g && g.batch) { var m = lots.filter(function (l) { return l.batch === String(g.batch).toUpperCase(); })[0]; if (m) pick = m; }
+  var ex = d.lines.filter(function (l) { return l.lot_id === pick.lot_id; })[0];
+  if (ex) ex.qty = (Number(ex.qty) || 0) + (n || 1); else d.lines.push({ item_id: it.item_id, lot_id: pick.lot_id, qty: n || 1, fefo_skip: pick !== lots[0] });
+  render();
+}
+function checkLotLines(d, store) {
+  if (!d.lines.length) return 'Add at least one item.';
+  var need = {};
+  for (var i = 0; i < d.lines.length; i++) { var l = d.lines[i]; if (!(Number(l.qty) > 0)) return itemName(l.item_id) + ': quantity must be more than 0.'; need[l.lot_id] = (need[l.lot_id] || 0) + Number(l.qty); }
+  for (var k in need) if (need[k] > bal(store, k) + 1e-9) return itemName((S.ix.lot[k] || {}).item_id) + ': only ' + qty(bal(store, k)) + ' in this batch.';
+  return '';
+}
+
+/* ================= INCOMING (accept) ================= */
+VIEWS.incoming = {
+  html: function () {
+    var list = incomingList();
+    var h = '<div class="card"><h3>Incoming to accept</h3>';
+    if (!list.length) h += '<p class="empty">Nothing waiting.</p>';
+    else h += list.map(function (x) { var ls = JSON.parse(x.lines_json || '[]'); return '<div style="border-bottom:1px solid var(--line);padding:8px 0"><div class="row"><div style="flex:3 1 220px"><b>' + x.txn_id + '</b> · from ' + esc(storeName(x.from_store)) + ' to ' + esc(storeName(x.to_store)) + '<div class="sm mut">' + fmtTime(x.at) + ' · sent by ' + esc(x.by_name) + (x.case_ref ? ' · ' + esc(x.case_ref) : '') + '</div><div class="sm">' + ls.map(function (l) { return esc(l.name) + ' ×' + qty(l.qty); }).join(', ') + '</div></div><button class="btn p s" onclick="openAccept(\'' + x.txn_id + '\')">Check and accept</button></div></div>'; }).join('');
+    h += '</div>';
+    var sent = (S.K.txns || []).filter(function (t) { return t.type === 'MOVE' && t.by === S.me.user_id; }).slice(-15).reverse();
+    if (sent.length) h += '<div class="card"><h3>What I sent</h3><table>' + sent.map(function (t) { return '<tr><td><b>' + t.txn_id + '</b> to ' + esc(storeName(t.to_store)) + '<div class="sm mut">' + fmtTime(t.at) + '</div></td><td class="r">' + (t.status === 'ACCEPTED' ? '<span class="tag g">accepted by ' + esc(t.decided_name) + '</span>' : '<span class="tag a">in transit</span>') + '</td></tr>'; }).join('') + '</table></div>';
+    return h;
+  }
+};
+function openAccept(id) {
+  var t = (S.K.txns || []).filter(function (x) { return x.txn_id === id; })[0]; if (!t) return;
+  var ls = JSON.parse(t.lines_json || '[]');
+  openModal('<h3>Check ' + esc(t.txn_id) + '</h3><p class="sm mut">From ' + esc(storeName(t.from_store)) + ', sent by ' + esc(t.by_name) + ' at ' + fmtTime(t.at) + '. Count what reached you. Anything short goes back to ' + esc(storeName(t.from_store)) + '.</p>' + scanBox('aScan', 'Scan items to tick them (optional)') +
+    '<table class="lines" style="margin-top:8px"><tr><th>Item</th><th>Batch</th><th class="r">Sent</th><th style="width:90px">Received</th></tr>' + ls.map(function (l, i) { return '<tr><td>' + esc(l.name) + '</td><td>' + esc(l.batch || '—') + ' ' + expiryTag(l.expiry) + '</td><td class="r">' + qty(l.qty) + '</td><td><input type="number" min="0" max="' + l.qty + '" step="any" id="ac' + i + '" value="' + l.qty + '"></td></tr>'; }).join('') + '</table>' +
+    '<label class="f" style="margin-top:8px">Note (needed if anything is short)<input id="acNote"></label><div id="acMsg"></div><div class="row" style="margin-top:10px"><button class="btn p" id="acB">Accept</button><button class="btn" onclick="closeModal()">Later</button></div>');
+  var scanned = {};
+  bindScan('aScan', function (c) { var r = resolveCode(c); if (!r || r.kind !== 'lot') { toast('Scan the batch labels to tick.'); return; } var i = ls.findIndex ? ls.findIndex(function (l) { return l.lot_id === r.lot.lot_id; }) : -1; if (i < 0) { toast('That batch is not in this transfer.', 3500); return; } scanned[i] = (scanned[i] || 0) + 1; $('ac' + i).value = Math.min(scanned[i], ls[i].qty); });
+  $('acB').onclick = function () {
+    var rec = {}, short = false;
+    for (var i = 0; i < ls.length; i++) { var v = Number($('ac' + i).value); if (!(v >= 0) || v > ls[i].qty) { $('acMsg').innerHTML = '<div class="errbox">' + esc(ls[i].name) + ': received must be between 0 and ' + ls[i].qty + '.</div>'; return; } rec[ls[i].lot_id + '#' + i] = v; if (v < ls[i].qty) short = true; }
+    var note = $('acNote').value.trim(); if (short && !note) { $('acMsg').innerHTML = '<div class="errbox">Something is short. Write what happened.</div>'; return; }
+    var b = $('acB'); b.disabled = true; b.textContent = 'Saving…';
+    save('accept', { txn_id: id, received: rec, note: note }, 'Accept ' + id).then(function (j) { closeModal(); toast('Accepted ' + id + (j.short && j.short.length ? '. Short items went back.' : '')); render(); }, function (e) { b.disabled = false; b.textContent = 'Accept'; $('acMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+  };
+}
+
+/* ================= USE ON PATIENT ================= */
+function useDraft() { if (!S.drafts.use) S.drafts.use = { store: '', patient: '', caseRef: '', lines: [], note: '' }; return S.drafts.use; }
+VIEWS.use = {
+  html: function () {
+    var d = useDraft(); var stores = myStores('use');
+    if (!d.store || !stores.some(function (s) { return s.code === d.store; })) { var sub = stores.filter(function (s) { return s.type === 'SUB'; })[0] || stores[0]; d.store = sub ? sub.code : ''; }
+    var h = '<div class="card"><h3>Use on patient or case</h3><div class="row"><label class="f">Store<select id="uStore">' + storeOptions(stores, d.store) + '</select></label><label class="f">Patient (UHID or name)<input id="uPat" value="' + esc(d.patient) + '"></label><label class="f">Used for<input id="uCase" value="' + esc(d.caseRef) + '" placeholder="e.g. LSCS, D&amp;C, ward round"></label></div></div>';
+    h += '<div class="card"><h3>Scan what was used</h3>' + scanBox('uScan', 'Scan the batch label or pack barcode') + '<div class="row" style="margin-top:8px"><input id="uAdd" list="dlItems" placeholder="…or type the item name"><button class="btn" id="uAddB" style="flex:0 0 auto">Add</button></div>' + itemDatalist();
+    h += lotLinesTable(d, d.store, 'us');
+    h += '<div class="row" style="margin-top:8px"><input id="uNote" placeholder="Note" value="' + esc(d.note) + '"></div><div id="uMsg"></div><div class="row" style="margin-top:10px"><button class="btn p" id="uSave"' + (d.lines.length ? '' : ' disabled') + '>Save use</button><button class="btn" onclick="S.drafts.use=null;render()">Clear</button></div></div>';
+    return h;
+  },
+  bind: function () {
+    var d = useDraft();
+    $('uStore').onchange = function () { d.store = this.value; d.lines = []; render(); };
+    $('uPat').oninput = function () { d.patient = this.value; }; $('uCase').oninput = function () { d.caseRef = this.value; }; $('uNote').oninput = function () { d.note = this.value; };
+    bindLotLines(d, d.store, 'us');
+    bindScan('uScan', function (c) { addLotScan(d, d.store, c); });
+    $('uAddB').onclick = function () { var it = pickItem($('uAdd').value); if (!it) { toast('Pick an item from the list.'); return; } addLotItem(d, d.store, it, 1); };
+    $('uSave').onclick = function () {
+      if (!d.patient.trim() && !d.caseRef.trim()) { $('uMsg').innerHTML = '<div class="errbox">Enter the patient or what it was used for.</div>'; return; }
+      var err = checkLotLines(d, d.store); if (err) { $('uMsg').innerHTML = '<div class="errbox">' + esc(err) + '</div>'; return; }
+      var b = this; b.disabled = true; b.textContent = 'Saving…';
+      save('use', { store: d.store, patient: d.patient, case_ref: d.caseRef, note: d.note, lines: d.lines.map(function (l) { return { lot_id: l.lot_id, qty: Number(l.qty) }; }) }, 'Use for ' + (d.patient || d.caseRef)).then(function (j) { var keep = d.store; S.drafts.use = { store: keep, patient: '', caseRef: '', lines: [], note: '' }; render(); toast('Saved as ' + j.txn_id); }, function (e) { b.disabled = false; b.textContent = 'Save use'; if ($('uMsg')) $('uMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+    };
+  }
+};
+
+/* ================= WRITE-OFF ================= */
+function woDraft() { if (!S.drafts.wo) S.drafts.wo = { store: '', reason: '', lines: [], note: '' }; return S.drafts.wo; }
+VIEWS.writeoff = {
+  html: function () {
+    var d = woDraft(); var stores = myStores('writeoff'); if (!d.store || !stores.some(function (s) { return s.code === d.store; })) d.store = stores[0] ? stores[0].code : '';
+    var h = '<div class="card"><h3>Write off expired or damaged stock</h3><div class="row"><label class="f">Store<select id="wStore">' + storeOptions(stores, d.store) + '</select></label><label class="f">Reason<select id="wReason"><option value="">— pick —</option>' + S.M.writeoff_reasons.map(function (r) { return '<option' + (r === d.reason ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></label></div><p class="sm mut">The admin approves before stock comes off. Someone other than you has to approve it.</p>';
+    var exp = lotsIn(d.store).filter(function (l) { return l.expiry && l.expiry <= todayStr(); });
+    if (exp.length) h += '<div class="warnbox">' + exp.length + ' expired batch(es) in this store. <button class="btn s" id="wAddExp">Add all expired</button></div>';
+    h += scanBox('wScan', 'Scan the batch label') + '<div class="row" style="margin-top:8px"><input id="wAdd" list="dlItems" placeholder="…or type the item name"><button class="btn" id="wAddB" style="flex:0 0 auto">Add</button></div>' + itemDatalist();
+    h += lotLinesTable(d, d.store, 'wo') + '<div class="row" style="margin-top:8px"><input id="wNote" placeholder="What happened" value="' + esc(d.note) + '"></div><div id="wMsg"></div><div class="row" style="margin-top:10px"><button class="btn p" id="wSave"' + (d.lines.length ? '' : ' disabled') + '>Send for approval</button><button class="btn" onclick="S.drafts.wo=null;render()">Clear</button></div></div>';
+    var mine = (S.K.txns || []).filter(function (t) { return t.type === 'WRITEOFF'; }).slice(-10).reverse();
+    if (mine.length) h += '<div class="card"><h3>Recent write-offs</h3><table>' + mine.map(function (t) { return '<tr><td><b>' + t.txn_id + '</b> · ' + esc(t.reason) + '<div class="sm mut">' + esc(storeName(t.from_store)) + ' · ' + fmtTime(t.at) + ' · ' + esc(t.by_name) + '</div></td><td class="r">' + statusTag(t.status) + '</td></tr>'; }).join('') + '</table></div>';
+    return h;
+  },
+  bind: function () {
+    var d = woDraft();
+    $('wStore').onchange = function () { d.store = this.value; d.lines = []; render(); }; $('wReason').onchange = function () { d.reason = this.value; }; $('wNote').oninput = function () { d.note = this.value; };
+    if ($('wAddExp')) $('wAddExp').onclick = function () { lotsIn(d.store).filter(function (l) { return l.expiry && l.expiry <= todayStr(); }).forEach(function (l) { if (!d.lines.some(function (x) { return x.lot_id === l.lot_id; })) d.lines.push({ item_id: l.item_id, lot_id: l.lot_id, qty: bal(d.store, l.lot_id) }); }); if (!d.reason) d.reason = 'Expired'; render(); };
+    bindLotLines(d, d.store, 'wo'); bindScan('wScan', function (c) { addLotScan(d, d.store, c); });
+    $('wAddB').onclick = function () { var it = pickItem($('wAdd').value); if (!it) { toast('Pick an item from the list.'); return; } addLotItem(d, d.store, it, 1); };
+    $('wSave').onclick = function () {
+      if (!d.reason) { $('wMsg').innerHTML = '<div class="errbox">Pick a reason.</div>'; return; }
+      var err = checkLotLines(d, d.store); if (err) { $('wMsg').innerHTML = '<div class="errbox">' + esc(err) + '</div>'; return; }
+      var b = this; b.disabled = true; b.textContent = 'Sending…';
+      save('writeoff', { store: d.store, reason: d.reason, note: d.note, lines: d.lines.map(function (l) { return { lot_id: l.lot_id, qty: Number(l.qty) }; }) }, 'Write-off ' + d.reason).then(function (j) { S.drafts.wo = null; render(); toast('Sent for approval as ' + j.txn_id); }, function (e) { b.disabled = false; b.textContent = 'Send for approval'; if ($('wMsg')) $('wMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+    };
+  }
+};
+function statusTag(s) { return '<span class="tag ' + ({ APPROVED: 'g', ACCEPTED: 'g', POSTED: 'g', MATCHED: 'g', PENDING: 'a', IN_TRANSIT: 'a', REJECTED: 'rd' }[s] || '') + '">' + esc(String(s).toLowerCase().replace('_', ' ')) + '</span>'; }
+
+/* ================= COUNT (blind) ================= */
+function ctDraft() { if (!S.drafts.ct) S.drafts.ct = { store: '', full: false, lines: [], note: '' }; return S.drafts.ct; }
+VIEWS.count = {
+  html: function () {
+    var d = ctDraft(); var stores = myStores('count'); if (!d.store || !stores.some(function (s) { return s.code === d.store; })) d.store = stores[0] ? stores[0].code : '';
+    var h = '<div class="card"><h3>Stock count</h3><p class="sm mut">Count what is on the shelf. The system quantity stays hidden until you submit, so the count is honest. Differences go to the store manager or admin to approve; you can\'t approve your own.</p>' +
+      '<div class="row"><label class="f">Store<select id="cStore">' + storeOptions(stores, d.store) + '</select></label><label class="f">Count type<select id="cFull"><option value="0"' + (d.full ? '' : ' selected') + '>Part count (only what I list)</option><option value="1"' + (d.full ? ' selected' : '') + '>Full count (anything not listed counts as 0)</option></select></label></div></div>';
+    h += '<div class="card"><h3>Scan the shelf</h3>' + scanBox('cScan', 'Scan each pack or batch label; each scan adds 1') + '<div class="row" style="margin-top:8px"><input id="cAdd" list="dlItems" placeholder="…or type the item name"><button class="btn" id="cAddB" style="flex:0 0 auto">Add</button></div>' + itemDatalist();
+    if (!d.lines.length) h += '<p class="empty">Nothing counted yet.</p>';
+    else {
+      h += '<table class="lines"><tr><th>Item</th><th>Batch</th><th style="width:100px">Counted</th><th></th></tr>' + d.lines.map(function (l, i) {
+        var it = S.ix.item[l.item_id] || {}; var lots = knownLots(l.item_id);
+        return '<tr><td><b>' + esc(it.name) + '</b></td><td><select data-ci="' + i + '" data-k="lot">' + lots.map(function (x) { return '<option value="' + x.lot_id + '"' + (x.lot_id === l.lot_id ? ' selected' : '') + '>' + esc((x.batch || 'no batch') + ' · ' + (x.expiry ? fmtDay(x.expiry) : 'no expiry')) + '</option>'; }).join('') + '</select></td><td><input type="number" min="0" step="any" data-ci="' + i + '" data-k="counted" value="' + esc(l.counted) + '"></td><td><button class="btn s d" data-cdel="' + i + '">✕</button></td></tr>';
+      }).join('') + '</table>';
+    }
+    h += '<div class="row" style="margin-top:8px"><input id="cNote" placeholder="Note" value="' + esc(d.note) + '"></div><div id="cMsg"></div><div class="row" style="margin-top:10px"><button class="btn p" id="cSave"' + (d.lines.length ? '' : ' disabled') + '>Submit count</button><button class="btn" onclick="if(confirm(\'Clear this count?\')){S.drafts.ct=null;render()}">Clear</button></div></div>';
+    return h;
+  },
+  bind: function () {
+    var d = ctDraft();
+    $('cStore').onchange = function () { d.store = this.value; d.lines = []; render(); }; $('cFull').onchange = function () { d.full = this.value === '1'; }; $('cNote').oninput = function () { d.note = this.value; };
+    document.querySelectorAll('[data-ci]').forEach(function (el) { var i = Number(el.dataset.ci); el[el.tagName === 'SELECT' ? 'onchange' : 'oninput'] = function () { if (el.dataset.k === 'lot') d.lines[i].lot_id = el.value; else d.lines[i].counted = el.value; }; });
+    document.querySelectorAll('[data-cdel]').forEach(function (el) { el.onclick = function () { d.lines.splice(Number(el.dataset.cdel), 1); render(); }; });
+    var add = function (it, lotId, n) {
+      var ex = d.lines.filter(function (l) { return l.lot_id === lotId; })[0];
+      if (ex) ex.counted = (Number(ex.counted) || 0) + n; else d.lines.push({ item_id: it.item_id, lot_id: lotId, counted: n });
+      render();
+    };
+    bindScan('cScan', function (c) {
+      var r = resolveCode(c); if (!r) return;
+      if (r.kind === 'lot') { add(r.item, r.lot.lot_id, 1); return; }
+      if (r.kind === 'item') { var lots = knownLots(r.item.item_id); if (!lots.length) { toast(r.item.name + ' has never been received, so it has no batch to count.', 4000); return; } var pick = lots[0]; if (r.gs1 && r.gs1.batch) { var m = lots.filter(function (x) { return x.batch === String(r.gs1.batch).toUpperCase(); })[0]; if (m) pick = m; } add(r.item, pick.lot_id, r.pack); return; }
+      toast('This code is not known. Count it by name or ask the store manager to link the barcode.', 4000);
+    });
+    $('cAddB').onclick = function () { var it = pickItem($('cAdd').value); if (!it) { toast('Pick an item from the list.'); return; } var lots = knownLots(it.item_id); if (!lots.length) { toast('This item has never been received, so it has no batch to count.', 4000); return; } add(it, lots[0].lot_id, 0); };
+    $('cSave').onclick = function () {
+      if (d.full && !confirm('Full count: every batch in this store that you did not list will be counted as 0. Go ahead?')) return;
+      var bad = d.lines.filter(function (l) { return l.counted === '' || !(Number(l.counted) >= 0); }); if (bad.length) { $('cMsg').innerHTML = '<div class="errbox">Enter a count for every line (0 if none).</div>'; return; }
+      var b = this; b.disabled = true; b.textContent = 'Submitting…';
+      save('count', { store: d.store, full: d.full, note: d.note, counts: mergeCounts(d.lines) }, 'Count of ' + storeName(d.store)).then(function (j) {
+        S.drafts.ct = null; render();
+        var diffs = j.lines.filter(function (l) { return Math.abs(l.diff) > 1e-9; });
+        openModal('<h3>Count ' + esc(j.txn_id) + '</h3>' + (diffs.length ? '<div class="warnbox">' + diffs.length + ' difference(s), value ' + money(j.value) + '. Sent to the store manager or admin to approve.</div><table><tr><th>Item</th><th>Batch</th><th class="r">System</th><th class="r">Counted</th><th class="r">Diff</th></tr>' + diffs.map(function (l) { return '<tr><td>' + esc(l.name) + '</td><td>' + esc(l.batch || '—') + '</td><td class="r">' + qty(l.system) + '</td><td class="r">' + qty(l.counted) + '</td><td class="r b">' + (l.diff > 0 ? '+' : '') + qty(l.diff) + '</td></tr>'; }).join('') + '</table>' : '<div class="okbox">Everything matches.</div>') + '<button class="btn" style="margin-top:10px" onclick="closeModal()">Done</button>');
+      }, function (e) { b.disabled = false; b.textContent = 'Submit count'; if ($('cMsg')) $('cMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+    };
+  }
+};
+function knownLots(itemId) { return S.K.lots.filter(function (l) { return l.item_id === itemId; }).sort(function (a, b) { return (a.expiry || '9') < (b.expiry || '9') ? -1 : 1; }); }
+function mergeCounts(lines) { var m = {}; lines.forEach(function (l) { m[l.lot_id] = (m[l.lot_id] || 0) + Number(l.counted); }); return Object.keys(m).map(function (k) { return { lot_id: k, counted: m[k] }; }); }
+
+/* ================= APPROVALS ================= */
+VIEWS.approvals = {
+  html: function () {
+    var list = approvalList(); var others = (S.K.txns || []).filter(function (t) { return t.status === 'PENDING' && list.indexOf(t) < 0; });
+    var h = '<div class="card"><h3>Waiting for your approval</h3>' + (list.length ? list.map(apprRow).join('') : '<p class="empty">Nothing waiting for you.</p>') + '</div>';
+    if (others.length) h += '<div class="card"><h3>Waiting for someone else</h3>' + others.map(function (t) { return '<div class="sm" style="padding:4px 0"><b>' + t.txn_id + '</b> ' + esc(t.type === 'COUNT' ? 'count difference' : 'write-off') + ' · raised by ' + esc(t.by_name) + (t.by === S.me.user_id ? ' (you)' : '') + '</div>'; }).join('') + '</div>';
+    return h;
+  }
+};
+function apprRow(t) {
+  var ls = JSON.parse(t.lines_json || '[]'); var isCount = t.type === 'COUNT';
+  var rows = isCount ? ls.filter(function (l) { return Math.abs(l.diff) > 1e-9; }) : ls;
+  var val = rows.reduce(function (s, l) { return s + (isCount ? l.diff : -l.qty) * Number(l.rate || 0); }, 0);
+  return '<div style="border-bottom:1px solid var(--line);padding:8px 0"><div class="row"><div style="flex:3 1 240px"><b>' + t.txn_id + '</b> · ' + (isCount ? 'Count difference' : 'Write-off: ' + esc(t.reason)) + '<div class="sm mut">' + esc(storeName(t.from_store)) + ' · ' + esc(t.by_name) + ' · ' + fmtTime(t.at) + ' · value ' + money(val) + '</div>' + (t.note ? '<div class="sm">' + esc(t.note) + '</div>' : '') +
+    '<div class="sm">' + rows.slice(0, 6).map(function (l) { return esc(l.name) + (isCount ? ' ' + (l.diff > 0 ? '+' : '') + qty(l.diff) : ' ×' + qty(l.qty)); }).join(', ') + (rows.length > 6 ? ' …' : '') + '</div></div>' +
+    '<button class="btn s p" onclick="decide(\'' + t.txn_id + '\',\'approve\')">Approve</button><button class="btn s d" onclick="decide(\'' + t.txn_id + '\',\'reject\')">Reject</button></div></div>';
+}
+function decide(id, dec) {
+  var note = '';
+  if (dec === 'reject') { note = prompt('Why are you rejecting it?') || ''; if (note.trim().length < 3) { toast('Write a short reason to reject.'); return; } }
+  else if (!confirm('Approve ' + id + '? Stock changes as listed.')) return;
+  save('decide', { txn_id: id, decision: dec, note: note }, (dec === 'approve' ? 'Approve ' : 'Reject ') + id).then(function () { toast(id + (dec === 'approve' ? ' approved' : ' rejected')); render(); }, function (e) { paintUnsaved(e.error); });
+}
+
+/* ================= STOCK ================= */
+VIEWS.stock = {
+  html: function () {
+    var f = S.drafts.stockFilter || 'all', q = S.drafts.stockQ || '', st = S.drafts.stockStore || '';
+    var stores = myStores('view'); var codes = st ? [st] : stores.map(function (s) { return s.code; });
+    var h = '<div class="card"><h3>Stock</h3><div class="row"><label class="f">Store<select id="sStore"><option value="">All my stores</option>' + storeOptions(stores, st) + '</select></label><label class="f">Search<input id="sQ" value="' + esc(q) + '" placeholder="Item, batch or code"></label></div>' +
+      '<div class="chips" style="margin-top:8px">' + [['all', 'All'], ['near', 'Expiring in 90 days'], ['expired', 'Expired'], ['low', 'Below minimum'], ['dead', 'No movement 90 days']].map(function (c) { return '<span class="chip' + (f === c[0] ? ' on' : '') + '" onclick="S.drafts.stockFilter=\'' + c[0] + '\';render()">' + c[1] + '</span>'; }).join('') + '</div>';
+    if (f === 'low') {
+      var low = belowMin(codes);
+      h += low.length ? '<table><tr><th>Item</th><th>Store</th><th class="r">Have</th><th class="r">Min</th><th class="r">Max</th><th class="r">Order</th></tr>' + low.map(function (r) { return '<tr><td>' + esc(r.item.name) + '</td><td>' + esc(storeName(r.store)) + '</td><td class="r">' + qty(r.have) + '</td><td class="r">' + qty(r.min) + '</td><td class="r">' + (r.max === '' ? '—' : qty(r.max)) + '</td><td class="r b">' + qty(r.order) + '</td></tr>'; }).join('') + '</table>' : '<p class="empty">Nothing below its minimum. Set minimums in Masters > Items.</p>';
+      return h + '</div>';
+    }
+    var rows = stockRows(codes); var t = todayStr();
+    if (f === 'near') rows = rows.filter(function (r) { return r.lot.expiry && r.lot.expiry > t && r.lot.expiry <= dayAdd(t, 90); });
+    if (f === 'expired') rows = rows.filter(function (r) { return r.lot.expiry && r.lot.expiry <= t; });
+    if (f === 'dead') { var cut = dayAdd(t, -90); rows = rows.filter(function (r) { var lm = S.K.last_move[r.store + '|' + r.item.item_id]; return !lm || lm.slice(0, 10) < cut; }); }
+    if (q) { var lq = q.toLowerCase(); rows = rows.filter(function (r) { return (r.item.name + ' ' + r.item.item_id + ' ' + (r.lot.batch || '') + ' ' + r.lot.lot_id + ' ' + (r.item.generic || '')).toLowerCase().indexOf(lq) >= 0; }); }
+    var val = rows.reduce(function (s, r) { return s + r.value; }, 0);
+    h += '<p class="sm mut">' + rows.length + ' batch line(s) · value ' + money(val) + ' at purchase rate</p>';
+    if (!rows.length) h += '<p class="empty">Nothing here.</p>';
+    else h += '<div style="overflow-x:auto"><table><tr><th>Item</th><th>Batch</th><th>Expiry</th><th>Store</th><th class="r">Qty</th><th class="r">Value</th></tr>' + rows.slice(0, 400).map(function (r) { return '<tr onclick="itemCard(\'' + r.item.item_id + '\')" style="cursor:pointer"><td>' + esc(r.item.name) + '<div class="sm mut">' + r.item.item_id + ' · ' + r.lot.lot_id + '</div></td><td>' + esc(r.lot.batch || '—') + '</td><td>' + expiryTag(r.lot.expiry) + '</td><td>' + esc(storeName(r.store)) + '</td><td class="r">' + qty(r.qty) + ' <span class="sm mut">' + esc(r.item.unit || '') + '</span></td><td class="r">' + money(r.value) + '</td></tr>'; }).join('') + '</table></div>' + (rows.length > 400 ? '<p class="sm mut">Showing the first 400. Narrow with search or store.</p>' : '');
+    var transit = (S.K.txns || []).filter(function (x) { return x.type === 'MOVE' && x.status === 'IN_TRANSIT'; });
+    if (transit.length && f === 'all') h += '<h3 style="margin-top:14px">In transit</h3><table>' + transit.map(function (x) { return '<tr><td><b>' + x.txn_id + '</b> ' + esc(storeName(x.from_store)) + ' → ' + esc(storeName(x.to_store)) + '<div class="sm mut">' + fmtTime(x.at) + '</div></td><td class="sm">' + JSON.parse(x.lines_json || '[]').map(function (l) { return esc(l.name) + ' ×' + qty(l.qty); }).join(', ') + '</td></tr>'; }).join('') + '</table>';
+    return h + '</div>';
+  },
+  bind: function () {
+    $('sStore').onchange = function () { S.drafts.stockStore = this.value; render(); };
+    var tmr; $('sQ').oninput = function () { var v = this.value; clearTimeout(tmr); tmr = setTimeout(function () { S.drafts.stockQ = v; render(); var e = $('sQ'); e.focus(); e.setSelectionRange(v.length, v.length); }, 350); };
+  }
+};
+function itemCard(id) {
+  var it = S.ix.item[id]; if (!it) return;
+  var stores = myStores('view').map(function (s) { return s.code; });
+  var rows = stockRows(stores).filter(function (r) { return r.item.item_id === id; });
+  openModal('<h3>' + esc(it.name) + '</h3><p class="sm mut">' + id + ' · ' + esc(it.category) + ' · ' + esc(it.unit) + (it.generic ? ' · ' + esc(it.generic) : '') + '</p><table><tr><th>Store</th><th>Batch</th><th>Expiry</th><th class="r">Qty</th></tr>' + rows.map(function (r) { return '<tr><td>' + esc(storeName(r.store)) + '</td><td>' + esc(r.lot.batch || '—') + '</td><td>' + expiryTag(r.lot.expiry) + '</td><td class="r">' + qty(r.qty) + '</td></tr>'; }).join('') + '</table><h3 style="margin-top:12px">Last 90 days</h3><div id="icLed" class="sm mut">Loading…</div><button class="btn" style="margin-top:10px" onclick="closeModal()">Close</button>');
+  post({ action: 'report', token: S.token, from: dayAdd(todayStr(), -90), to: todayStr() }).then(function (j) {
+    if (!j.ok) { $('icLed').textContent = j.error; return; }
+    var led = j.ledger.filter(function (l) { return l.item_id === id && stores.indexOf(l.store) >= 0; }).reverse();
+    var tx = {}; j.txns.forEach(function (t) { tx[t.txn_id] = t; });
+    $('icLed').innerHTML = led.length ? '<table><tr><th>When</th><th>What</th><th>Store</th><th class="r">Qty</th></tr>' + led.slice(0, 60).map(function (l) { var t = tx[l.txn_id] || {}; return '<tr><td>' + fmtTime(l.at) + '</td><td>' + esc(l.type) + ' ' + esc(l.txn_id) + (t.patient ? ' · ' + esc(t.patient) : '') + '</td><td>' + esc(storeName(l.store)) + '</td><td class="r">' + (Number(l.qty) > 0 ? '+' : '') + qty(l.qty) + '</td></tr>'; }).join('') + '</table>' : 'No movement.';
+  }, function () { $('icLed').textContent = 'Could not load the history right now.'; });
+}
+
+/* ================= LABELS (Code 128, printed on 50 × 25 mm or A4) ================= */
+var C128 = ['212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312', '132212', '221213', '221312', '231212', '112232', '122132', '122231', '113222', '123122', '123221', '223211', '221132', '221231', '213212', '223112', '312131', '311222', '321122', '321221', '312212', '322112', '322211', '212123', '212321', '232121', '111323', '131123', '131321', '112313', '132113', '132311', '211313', '231113', '231311', '112133', '112331', '132131', '113123', '113321', '133121', '313121', '211331', '231131', '213113', '213311', '213131', '311123', '311321', '331121', '312113', '312311', '332111', '314111', '221411', '431111', '111224', '111422', '121124', '121421', '141122', '141221', '112214', '112412', '122114', '122411', '142112', '142211', '241211', '221114', '413111', '241112', '134111', '111242', '121142', '121241', '114212', '124112', '124211', '411212', '421112', '421211', '212141', '214121', '412121', '111143', '111341', '131141', '114113', '114311', '411113', '411311', '113141', '114131', '311141', '411131', '211412', '211214', '211232', '2331112'];
+function code128B(text) {
+  var vals = [104]; for (var i = 0; i < text.length; i++) { var c = text.charCodeAt(i); if (c < 32 || c > 126) c = 63; vals.push(c - 32); }
+  var sum = vals[0]; for (var j = 1; j < vals.length; j++) sum += vals[j] * j; vals.push(sum % 103); vals.push(106);
+  return vals.map(function (v) { return C128[v]; }).join('');
+}
+function barcodeSvg(text, h) {
+  var pat = code128B(text), x = 10, bars = '';
+  for (var i = 0; i < pat.length; i++) { var w = Number(pat[i]); if (i % 2 === 0) bars += '<rect x="' + x + '" y="0" width="' + w + '" height="' + (h || 40) + '"/>'; x += w; }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (x + 10) + ' ' + (h || 40) + '" preserveAspectRatio="none" style="width:100%;height:100%">' + bars + '</svg>';
+}
+VIEWS.labels = {
+  html: function () {
+    var m = S.drafts.lblMode || 'batch';
+    var h = '<div class="card"><h3>Labels</h3><div class="chips">' + [['batch', 'Batch labels'], ['shelf', 'Shelf labels (item)']].map(function (c) { return '<span class="chip' + (m === c[0] ? ' on' : '') + '" onclick="S.drafts.lblMode=\'' + c[0] + '\';render()">' + c[1] + '</span>'; }).join('') + '</div>';
+    if (m === 'batch') {
+      var recent = (S.K.txns || []).filter(function (t) { return t.type === 'GRN' || t.type === 'OPENING'; }).slice(-20).reverse();
+      h += '<p class="sm mut">A batch label carries the batch number, expiry and its own code. Staff scan it to issue, use, count or return the exact batch.</p>' + scanBox('lScan', 'Scan a batch label to print more copies');
+      h += recent.length ? '<table style="margin-top:8px">' + recent.map(function (t) { return '<tr><td><b>' + t.txn_id + '</b> · ' + (t.doc_type === 'Opening' ? 'Opening stock' : esc((S.ix.vendor[t.vendor_id] || {}).name || '') + ' ' + esc(t.doc_no)) + '<div class="sm mut">' + fmtTime(t.at) + ' · ' + JSON.parse(t.lines_json || '[]').length + ' lines</div></td><td class="r"><button class="btn s" onclick="labelsForTxn(\'' + t.txn_id + '\')">Print</button></td></tr>'; }).join('') + '</table>' : '<p class="empty">No receipts in the last 45 days.</p>';
+    } else {
+      h += '<p class="sm mut">A shelf label carries the item code. Stick it on the bin; staff scan it to add the item when the pack has no barcode.</p><div class="row"><input id="lQ" placeholder="Filter items" value="' + esc(S.drafts.lblQ || '') + '"><button class="btn p" id="lPrint" style="flex:0 0 auto">Print shown items</button></div>';
+      var items = S.M.items.filter(function (i) { return i.active === 'YES' && (!S.drafts.lblQ || (i.name + ' ' + i.item_id).toLowerCase().indexOf(S.drafts.lblQ.toLowerCase()) >= 0); });
+      h += '<p class="sm mut">' + items.length + ' item(s)</p>';
+    }
+    h += '<div class="row" style="margin-top:10px"><label class="f">Label size<select id="lSize"><option value="roll"' + ((S.drafts.lblSize || 'roll') === 'roll' ? ' selected' : '') + '>50 × 25 mm label roll</option><option value="a4"' + (S.drafts.lblSize === 'a4' ? ' selected' : '') + '>A4 sheet, 24 per page (70 × 37 mm)</option></select></label></div></div>';
+    return h;
+  },
+  bind: function () {
+    $('lSize').onchange = function () { S.drafts.lblSize = this.value; };
+    if ($('lScan')) bindScan('lScan', function (c) { var r = resolveCode(c); if (!r || r.kind !== 'lot') { toast('Scan a batch label.'); return; } labelsFor([{ lot_id: r.lot.lot_id, item_id: r.lot.item_id, name: r.item.name, batch: r.lot.batch, expiry: r.lot.expiry, qty: 1 }]); });
+    if ($('lQ')) { var tm; $('lQ').oninput = function () { var v = this.value; clearTimeout(tm); tm = setTimeout(function () { S.drafts.lblQ = v; render(); var e = $('lQ'); e.focus(); e.setSelectionRange(v.length, v.length); }, 350); }; }
+    if ($('lPrint')) $('lPrint').onclick = function () { var items = S.M.items.filter(function (i) { return i.active === 'YES' && (!S.drafts.lblQ || (i.name + ' ' + i.item_id).toLowerCase().indexOf(S.drafts.lblQ.toLowerCase()) >= 0); }); printLabels(items.map(function (i) { return { code: 'CC-' + i.item_id, title: i.name, sub: i.item_id + ' · ' + i.unit }; })); };
+  }
+};
+function labelsForTxn(id) { var t = (S.K.txns || []).filter(function (x) { return x.txn_id === id; })[0]; if (t) labelsFor(JSON.parse(t.lines_json || '[]')); }
+function labelsFor(lines) {
+  openModal('<h3>How many labels?</h3><p class="sm mut">Usually one per pack that has no barcode of its own. Packs with a maker\'s barcode can go without.</p><table class="lines">' + lines.map(function (l, i) {
+    var hasBar = S.M.barcodes.some(function (b) { return b.item_id === l.item_id; });
+    return '<tr><td>' + esc(l.name) + '<div class="sm mut">' + esc(l.batch || 'no batch') + ' · ' + (l.expiry ? fmtDay(l.expiry) : 'no expiry') + '</div></td><td style="width:90px"><input type="number" min="0" max="500" id="lc' + i + '" value="' + (hasBar ? 0 : Math.min(Math.ceil(Number(l.qty) || 1), 100)) + '"></td></tr>';
+  }).join('') + '</table><div class="row" style="margin-top:10px"><button class="btn p" id="lcGo">Print</button><button class="btn" onclick="closeModal()">Cancel</button></div>');
+  $('lcGo').onclick = function () {
+    var out = [];
+    lines.forEach(function (l, i) { var n = Math.min(500, Math.max(0, Number($('lc' + i).value) || 0)); for (var k = 0; k < n; k++) out.push({ code: 'CC-' + l.lot_id, title: l.name, sub: (l.batch ? 'B ' + l.batch : 'no batch') + (l.expiry ? ' · EXP ' + l.expiry.slice(5, 7) + '/' + l.expiry.slice(0, 4) : ''), foot: l.lot_id }); });
+    closeModal(); if (out.length) printLabels(out); else toast('No labels chosen.');
+  };
+}
+function printLabels(list) {
+  var size = S.drafts.lblSize || 'roll';
+  var css = size === 'roll' ? '@page{size:50mm 25mm;margin:0}.lb{width:50mm;height:25mm;padding:1.5mm 2mm;page-break-after:always}' : '@page{size:A4;margin:8mm 0 0 0}.sheet{display:grid;grid-template-columns:repeat(3,70mm);grid-auto-rows:37mm}.lb{width:70mm;height:37mm;padding:3mm 4mm}';
+  var body = list.map(function (x) { return '<div class="lb"><div class="t">' + esc(x.title) + '</div><div class="s">' + esc(x.sub || '') + '</div><div class="bc">' + barcodeSvg(x.code) + '</div><div class="c">' + esc(x.code) + '</div></div>'; }).join('');
+  var w = window.open('', '_blank'); if (!w) { toast('Allow pop-ups for this page to print labels.'); return; }
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Labels</title><style>' + css + 'body{margin:0;font-family:Arial,sans-serif}.lb{box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}.t{font-size:8pt;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s{font-size:7pt}.bc{flex:1;min-height:0;margin:1mm 0}.c{font-size:6.5pt;text-align:center;letter-spacing:.5px}</style></head><body>' + (size === 'a4' ? '<div class="sheet">' + body + '</div>' : body) + '<script>setTimeout(function(){window.print()},300)<\/script></body></html>');
+  w.document.close();
+}
+
+/* ================= REPORTS ================= */
+VIEWS.reports = {
+  html: function () {
+    var r = S.drafts.rep || { kind: 'ledger', from: dayAdd(todayStr(), -30), to: todayStr(), store: '' }; S.drafts.rep = r;
+    var kinds = [['ledger', 'Movement ledger'], ['grn', 'Receipts'], ['move', 'Issues and returns'], ['use', 'Use by patient'], ['consumption', 'Consumption by item'], ['writeoff', 'Write-offs'], ['count', 'Count differences'], ['onhand', 'Stock on hand'], ['near', 'Near expiry'], ['reorder', 'Reorder list'], ['dead', 'Dead stock (90 days)']];
+    var h = '<div class="card noprint"><h3>Reports</h3><div class="chips">' + kinds.map(function (k) { return '<span class="chip' + (r.kind === k[0] ? ' on' : '') + '" onclick="S.drafts.rep.kind=\'' + k[0] + '\';S.drafts.repData=null;render()">' + k[1] + '</span>'; }).join('') + '</div>';
+    var dated = ['onhand', 'near', 'reorder', 'dead'].indexOf(r.kind) < 0;
+    h += '<div class="row">' + (dated ? '<label class="f">From<input type="date" id="rpF" value="' + r.from + '"></label><label class="f">To<input type="date" id="rpT" value="' + r.to + '"></label>' : '') + '<label class="f">Store<select id="rpS"><option value="">All my stores</option>' + storeOptions(myStores('view'), r.store) + '</select></label></div>' +
+      '<div class="row" style="margin-top:8px">' + (dated ? '<button class="btn p" id="rpGo" style="flex:0 0 auto">Show</button>' : '') + '<button class="btn" id="rpCsv" style="flex:0 0 auto">Download CSV</button><button class="btn" onclick="window.print()" style="flex:0 0 auto">Print</button></div></div>';
+    var tbl = reportTable(r);
+    h += '<div class="card">' + (tbl ? tbl.html : (S.drafts.repBusy ? '<p class="empty">Loading…</p>' : '<p class="empty">Pick the dates and press Show.</p>')) + '</div>';
+    return h;
+  },
+  bind: function () {
+    var r = S.drafts.rep;
+    if ($('rpF')) { $('rpF').onchange = function () { r.from = this.value; }; $('rpT').onchange = function () { r.to = this.value; }; }
+    $('rpS').onchange = function () { r.store = this.value; S.drafts.repData = null; render(); };
+    if ($('rpGo')) $('rpGo').onclick = loadReport;
+    $('rpCsv').onclick = function () { var t = reportTable(r); if (!t) { toast('Show the report first.'); return; } downloadCsv(t.csv, 'store-' + r.kind + '-' + todayStr() + '.csv'); };
+  }
+};
+function loadReport() {
+  var r = S.drafts.rep; S.drafts.repBusy = true; S.drafts.repData = null; render();
+  post({ action: 'report', token: S.token, from: r.from, to: r.to, store: r.store }).then(function (j) { S.drafts.repBusy = false; if (!j.ok) { paintUnsaved(j.error); render(); return; } j._key = r.from + r.to + r.store; S.drafts.repData = j; render(); }, function (e) { S.drafts.repBusy = false; render(); toast(e.error || 'Could not load the report.'); });
+}
+function reportTable(r) {
+  var codes = r.store ? [r.store] : myStores('view').map(function (s) { return s.code; });
+  var T = function (head, rows) { return { html: '<h3>' + head.title + '</h3><div style="overflow-x:auto"><table><tr>' + head.cols.map(function (c, i) { return '<th' + (head.num && head.num.indexOf(i) >= 0 ? ' class="r"' : '') + '>' + c + '</th>'; }).join('') + '</tr>' + (rows.length ? rows.map(function (row) { return '<tr>' + row.map(function (v, i) { return '<td' + (head.num && head.num.indexOf(i) >= 0 ? ' class="r"' : '') + '>' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') : '<tr><td colspan="' + head.cols.length + '" class="empty">Nothing in this period.</td></tr>') + '</table></div>', csv: [head.cols].concat(rows) }; };
+  var t = todayStr();
+  if (r.kind === 'onhand' || r.kind === 'near' || r.kind === 'dead') {
+    var rows = stockRows(codes);
+    if (r.kind === 'near') rows = rows.filter(function (x) { return x.lot.expiry && x.lot.expiry <= dayAdd(t, 90); });
+    if (r.kind === 'dead') { var cut = dayAdd(t, -90); rows = rows.filter(function (x) { var lm = S.K.last_move[x.store + '|' + x.item.item_id]; return !lm || lm.slice(0, 10) < cut; }); }
+    return T({ title: { onhand: 'Stock on hand', near: 'Expired or expiring in 90 days', dead: 'No movement in 90 days' }[r.kind] + ' · ' + fmtDay(t), cols: ['Item', 'Code', 'Batch', 'Expiry', 'Store', 'Qty', 'Rate', 'Value'], num: [5, 6, 7] },
+      rows.map(function (x) { return [x.item.name, x.item.item_id, x.lot.batch, x.lot.expiry, storeName(x.store), qty(x.qty), Number(x.lot.rate || 0).toFixed(2), x.value.toFixed(2)]; }));
+  }
+  if (r.kind === 'reorder') return T({ title: 'Reorder list · ' + fmtDay(t), cols: ['Item', 'Store', 'Have', 'Min', 'Max', 'Order'], num: [2, 3, 4, 5] }, belowMin(codes).map(function (x) { return [x.item.name, storeName(x.store), qty(x.have), qty(x.min), x.max === '' ? '' : qty(x.max), qty(x.order)]; }));
+  var d = S.drafts.repData; if (!d || d._key !== r.from + r.to + r.store) return null;
+  var lot = {}; d.lots.forEach(function (l) { lot[l.lot_id] = l; }); var tx = {}; d.txns.forEach(function (x) { tx[x.txn_id] = x; });
+  var period = fmtDay(d.from) + ' to ' + fmtDay(d.to);
+  var lines = function (types) { var out = []; d.txns.filter(function (x) { return types.indexOf(x.type) >= 0; }).forEach(function (x) { JSON.parse(x.lines_json || '[]').forEach(function (l) { out.push({ t: x, l: l }); }); }); return out; };
+  if (r.kind === 'ledger') return T({ title: 'Movement ledger · ' + period, cols: ['When', 'Type', 'Ref', 'Item', 'Batch', 'Store', 'Qty', 'Value', 'By'], num: [6, 7] }, d.ledger.map(function (l) { var lt = lot[l.lot_id] || {}; return [l.at, l.type, l.txn_id, itemName(l.item_id), lt.batch || '', storeName(l.store), qty(l.qty), (Number(l.qty) * Number(l.rate || 0)).toFixed(2), (tx[l.txn_id] || {}).by_name || l.by]; }));
+  if (r.kind === 'grn') return T({ title: 'Receipts · ' + period, cols: ['When', 'Ref', 'Vendor', 'Document', 'Item', 'Batch', 'Expiry', 'Qty', 'On bill', 'Rate', 'Value'], num: [7, 8, 9, 10] }, lines(['GRN', 'OPENING']).map(function (x) { return [x.t.at, x.t.txn_id, (S.ix.vendor[x.t.vendor_id] || {}).name || (x.t.doc_type === 'Opening' ? 'Opening stock' : ''), x.t.doc_no ? x.t.doc_type + ' ' + x.t.doc_no : '', x.l.name, x.l.batch, x.l.expiry, qty(x.l.qty), x.l.billed ? qty(x.l.billed) : '', Number(x.l.rate || 0).toFixed(2), (x.l.qty * Number(x.l.rate || 0)).toFixed(2)]; }));
+  if (r.kind === 'move') return T({ title: 'Issues and returns · ' + period, cols: ['When', 'Ref', 'From', 'To', 'Department', 'Item', 'Batch', 'Sent', 'Received', 'Status'], num: [7, 8] }, lines(['MOVE']).map(function (x) { return [x.t.at, x.t.txn_id, storeName(x.t.from_store), storeName(x.t.to_store), x.t.case_ref, x.l.name, x.l.batch, qty(x.l.qty), x.l.received != null ? qty(x.l.received) : '', x.t.status]; }));
+  if (r.kind === 'use') return T({ title: 'Use by patient · ' + period, cols: ['When', 'Ref', 'Store', 'Patient', 'Used for', 'Item', 'Batch', 'Qty', 'Value', 'By'], num: [7, 8] }, lines(['USE']).map(function (x) { return [x.t.at, x.t.txn_id, storeName(x.t.from_store), x.t.patient, x.t.case_ref, x.l.name, x.l.batch, qty(x.l.qty), (x.l.qty * Number(x.l.rate || 0)).toFixed(2), x.t.by_name]; }));
+  if (r.kind === 'consumption') {
+    var agg = {}; lines(['USE']).forEach(function (x) { var k = x.l.item_id + '|' + x.t.from_store; var a = agg[k] || (agg[k] = { item: x.l.name, store: x.t.from_store, qty: 0, value: 0, n: 0 }); a.qty += Number(x.l.qty); a.value += x.l.qty * Number(x.l.rate || 0); a.n++; });
+    return T({ title: 'Consumption by item · ' + period, cols: ['Item', 'Store', 'Times used', 'Qty', 'Value'], num: [2, 3, 4] }, Object.keys(agg).map(function (k) { return agg[k]; }).sort(function (a, b) { return b.value - a.value; }).map(function (a) { return [a.item, storeName(a.store), a.n, qty(a.qty), a.value.toFixed(2)]; }));
+  }
+  if (r.kind === 'writeoff') return T({ title: 'Write-offs · ' + period, cols: ['When', 'Ref', 'Store', 'Reason', 'Item', 'Batch', 'Qty', 'Value', 'Raised by', 'Status', 'Decided by'], num: [6, 7] }, lines(['WRITEOFF']).map(function (x) { return [x.t.at, x.t.txn_id, storeName(x.t.from_store), x.t.reason, x.l.name, x.l.batch, qty(x.l.qty), (x.l.qty * Number(x.l.rate || 0)).toFixed(2), x.t.by_name, x.t.status, x.t.decided_name]; }));
+  if (r.kind === 'count') return T({ title: 'Count differences · ' + period, cols: ['When', 'Ref', 'Store', 'Item', 'Batch', 'System', 'Counted', 'Diff', 'Value', 'Counted by', 'Status'], num: [5, 6, 7, 8] }, lines(['COUNT']).filter(function (x) { return Math.abs(x.l.diff) > 1e-9; }).map(function (x) { return [x.t.at, x.t.txn_id, storeName(x.t.from_store), x.l.name, x.l.batch, qty(x.l.system), qty(x.l.counted), qty(x.l.diff), (x.l.diff * Number(x.l.rate || 0)).toFixed(2), x.t.by_name, x.t.status]; }));
+  return null;
+}
+function downloadCsv(rows, name) {
+  var csv = rows.map(function (r) { return r.map(function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500);
+}
+
+/* ================= MASTERS ================= */
+VIEWS.masters = {
+  html: function () {
+    var tab = S.drafts.mastersTab || 'items'; var tabs = [['items', 'Items'], ['vendors', 'Vendors']];
+    if (hasR('admin')) tabs = tabs.concat([['stores', 'Stores'], ['depts', 'Departments'], ['hosp', 'Hospitals'], ['users', 'Users'], ['purge', 'Purge trial data']]);
+    var h = '<div class="card"><div class="chips">' + tabs.map(function (t) { return '<span class="chip' + (tab === t[0] ? ' on' : '') + '" onclick="S.drafts.mastersTab=\'' + t[0] + '\';render()">' + t[1] + '</span>'; }).join('') + '</div>';
+    h += (MT[tab] || MT.items)() + '</div>';
+    return h;
+  },
+  bind: function () { var q = $('mtQ'); if (q) { var tm; q.oninput = function () { var v = this.value; clearTimeout(tm); tm = setTimeout(function () { S.drafts.mtQ = v; render(); var e = $('mtQ'); e.focus(); e.setSelectionRange(v.length, v.length); }, 300); }; } if ($('mtScan')) bindScan('mtScan', function (c) { var r = resolveCode(c); if (!r) return; if (r.kind === 'item' || r.kind === 'lot') editItem(r.item.item_id); else if (r.kind === 'unknown') askLink(r, function (x) { editItem(x.item.item_id); }); }); }
+};
+var MT = {};
+MT.items = function () {
+  var q = (S.drafts.mtQ || '').toLowerCase();
+  var items = S.M.items.filter(function (i) { return !q || (i.name + ' ' + i.item_id + ' ' + i.generic).toLowerCase().indexOf(q) >= 0; });
+  return '<div class="row"><input id="mtQ" placeholder="Search items" value="' + esc(S.drafts.mtQ || '') + '"><button class="btn p" style="flex:0 0 auto" onclick="editItem(\'\')">+ New item</button></div>' + scanBox('mtScan', 'Scan a barcode to find its item, or link a new one') +
+    '<p class="sm mut">' + items.length + ' item(s)</p><table><tr><th>Item</th><th>Category</th><th>Barcodes</th><th></th></tr>' + items.slice(0, 300).map(function (i) {
+      var bc = S.M.barcodes.filter(function (b) { return b.item_id === i.item_id; }).length;
+      return '<tr><td>' + esc(i.name) + (i.active === 'YES' ? '' : ' <span class="tag rd">inactive</span>') + '<div class="sm mut">' + i.item_id + ' · ' + esc(i.unit) + (i.batch_tracked === 'YES' ? ' · batch' : '') + (i.expiry_tracked === 'YES' ? ' · expiry' : '') + '</div></td><td class="sm">' + esc(i.category) + '</td><td class="sm">' + (bc || '—') + '</td><td class="r"><button class="btn s" onclick="editItem(\'' + i.item_id + '\')">Edit</button></td></tr>';
+    }).join('') + '</table>';
+};
+function editItem(id) {
+  var it = id ? S.ix.item[id] : { item_id: '', name: '', generic: '', category: S.M.categories[0], unit: 'pc', hsn: '', gst: '', batch_tracked: 'YES', expiry_tracked: 'YES', active: 'YES' };
+  var bcs = id ? S.M.barcodes.filter(function (b) { return b.item_id === id; }) : [];
+  var stores = S.M.stores.filter(function (s) { return s.type !== 'TRANSIT' && s.active === 'YES' && (S.ix.hosp[s.hospital] || {}).active === 'YES'; });
+  var h = '<h3>' + (id ? 'Edit ' + esc(it.name) : 'New item') + '</h3><div class="row"><label class="f" style="flex:2 1 240px">Name<input id="eiN" value="' + esc(it.name) + '"></label><label class="f">Generic / composition<input id="eiG" value="' + esc(it.generic) + '"></label></div>' +
+    '<div class="row" style="margin-top:6px"><label class="f">Category<select id="eiC">' + S.M.categories.map(function (c) { return '<option' + (c === it.category ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label><label class="f">Unit (smallest you issue)<input id="eiU" value="' + esc(it.unit) + '"></label><label class="f">HSN<input id="eiH" value="' + esc(it.hsn) + '"></label><label class="f">GST %<select id="eiT"><option value="">—</option>' + [0, 5, 12, 18, 28].map(function (g) { return '<option' + (String(g) === String(it.gst) ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label></div>' +
+    '<div class="row" style="margin-top:6px"><label class="sm"><input type="checkbox" id="eiB" style="width:auto"' + (it.batch_tracked === 'YES' ? ' checked' : '') + '> Batch needed at receiving</label><label class="sm"><input type="checkbox" id="eiE" style="width:auto"' + (it.expiry_tracked === 'YES' ? ' checked' : '') + '> Expiry needed at receiving</label><label class="sm"><input type="checkbox" id="eiA" style="width:auto"' + (it.active === 'YES' ? ' checked' : '') + '> Active</label></div><div id="eiMsg"></div>' +
+    '<div class="row" style="margin-top:8px"><button class="btn p" id="eiSave">Save item</button><button class="btn" onclick="closeModal()">Close</button></div>';
+  if (id) {
+    h += '<h3 style="margin-top:16px">Barcodes</h3><p class="sm mut">Maker barcodes on the packs. One code belongs to one item only.</p>' + (bcs.length ? '<table>' + bcs.map(function (b) { return '<tr><td>' + esc(b.code) + '</td><td class="sm">1 scan = ' + qty(b.pack_qty) + ' ' + esc(it.unit) + '</td><td class="r"><button class="btn s d" onclick="rmBarcode(\'' + esc(b.code) + '\',\'' + id + '\')">Remove</button></td></tr>'; }).join('') + '</table>' : '<p class="sm mut">None yet.</p>') +
+      scanBox('eiScan', 'Scan a pack to add its barcode') + '<div class="row" style="margin-top:6px"><label class="f">One scan counts as<input id="eiPack" type="number" min="1" value="1"></label></div>';
+    h += '<h3 style="margin-top:16px">Minimum and maximum per store</h3><table class="lines"><tr><th>Store</th><th>Min</th><th>Max</th><th></th></tr>' + stores.map(function (s, i) { var l = S.ix.levels[id + '|' + s.code] || { min: '', max: '' }; return '<tr><td>' + esc(storeName(s.code)) + '</td><td><input type="number" min="0" id="lvn' + i + '" value="' + esc(l.min) + '"></td><td><input type="number" min="0" id="lvx' + i + '" value="' + esc(l.max) + '"></td><td><button class="btn s" onclick="saveLevel(\'' + id + '\',\'' + s.code + '\',' + i + ')">Save</button></td></tr>'; }).join('') + '</table>';
+  }
+  openModal(h);
+  $('eiSave').onclick = function () {
+    var b = this; b.disabled = true; b.textContent = 'Saving…';
+    save('item_save', { item_id: id, name: $('eiN').value, generic: $('eiG').value, category: $('eiC').value, unit: $('eiU').value, hsn: $('eiH').value, gst: $('eiT').value, batch_tracked: $('eiB').checked ? 'YES' : 'NO', expiry_tracked: $('eiE').checked ? 'YES' : 'NO', active: $('eiA').checked ? 'YES' : 'NO' }, 'Item ' + $('eiN').value)
+      .then(function (j) { toast('Saved ' + j.item_id); refresh().then(function () { if (!id) editItem(j.item_id); else closeModal(); }); }, function (e) { b.disabled = false; b.textContent = 'Save item'; $('eiMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+  };
+  if (id) bindScan('eiScan', function (c) {
+    var r = resolveCode(c); if (!r) return;
+    if (r.kind === 'item') { if (r.item.item_id === id) toast('This barcode is already on this item.'); else toast('This barcode already belongs to ' + r.item.name + '.', 4000); return; }
+    if (r.kind !== 'unknown') { toast('That is one of our own labels, not a maker barcode.'); return; }
+    var pack = Number($('eiPack').value) || 1;
+    save('barcode_link', { code: r.code, item_id: id, pack_qty: pack, kind: r.gs1 ? 'GS1' : 'MAKER' }, 'Barcode for ' + it.name).then(function () { refresh().then(function () { editItem(id); }); }, function (e) { paintUnsaved(e.error); });
+  });
+}
+function rmBarcode(code, id) { if (!confirm('Remove barcode ' + code + '?')) return; save('barcode_remove', { code: code }, 'Remove barcode').then(function () { refresh().then(function () { editItem(id); }); }, function (e) { paintUnsaved(e.error); }); }
+function saveLevel(id, store, i) { save('level_save', { item_id: id, store: store, min: $('lvn' + i).value, max: $('lvx' + i).value }, 'Min/max ' + itemName(id)).then(function () { toast('Saved'); refresh(); }, function (e) { paintUnsaved(e.error); }); }
+MT.vendors = function () {
+  return '<div class="row"><span class="mut">' + S.M.vendors.length + ' vendor(s)</span><button class="btn p" style="flex:0 0 auto" onclick="editVendor(\'\')">+ New vendor</button></div><table><tr><th>Vendor</th><th>Type</th><th>GSTIN</th><th></th></tr>' + S.M.vendors.map(function (v) { return '<tr><td>' + esc(v.name) + (v.active === 'YES' ? '' : ' <span class="tag rd">inactive</span>') + '<div class="sm mut">' + v.vendor_id + (v.phone ? ' · ' + esc(v.phone) : '') + '</div></td><td class="sm">' + esc(v.type) + '</td><td class="sm">' + esc(v.gstin || '—') + '</td><td class="r"><button class="btn s" onclick="editVendor(\'' + v.vendor_id + '\')">Edit</button></td></tr>'; }).join('') + '</table>';
+};
+function editVendor(id) {
+  var v = id ? S.ix.vendor[id] : { name: '', type: 'Supplier', gstin: '', phone: '', dl_no: '', credit_days: '', active: 'YES' };
+  openModal('<h3>' + (id ? 'Edit vendor' : 'New vendor') + '</h3><div class="row"><label class="f" style="flex:2 1 220px">Name<input id="evN" value="' + esc(v.name) + '"></label><label class="f">Type<select id="evT">' + ['Supplier', 'Service', 'Both'].map(function (t) { return '<option' + (t === v.type ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label></div><div class="row" style="margin-top:6px"><label class="f">GSTIN<input id="evG" value="' + esc(v.gstin) + '"></label><label class="f">Phone<input id="evP" inputmode="numeric" value="' + esc(v.phone) + '"></label><label class="f">Drug licence no.<input id="evD" value="' + esc(v.dl_no) + '"></label><label class="f">Credit days<input id="evC" type="number" min="0" value="' + esc(v.credit_days) + '"></label></div><label class="sm" style="display:block;margin-top:6px"><input type="checkbox" id="evA" style="width:auto"' + (v.active === 'YES' ? ' checked' : '') + '> Active</label><div id="evMsg"></div><div class="row" style="margin-top:8px"><button class="btn p" id="evS">Save</button><button class="btn" onclick="closeModal()">Close</button></div>');
+  $('evS').onclick = function () { var b = this; b.disabled = true; save('vendor_save', { vendor_id: id, name: $('evN').value, type: $('evT').value, gstin: $('evG').value, phone: $('evP').value, dl_no: $('evD').value, credit_days: $('evC').value, active: $('evA').checked ? 'YES' : 'NO' }, 'Vendor ' + $('evN').value).then(function () { closeModal(); toast('Saved'); refresh(); }, function (e) { b.disabled = false; $('evMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; }); };
+}
+MT.stores = function () {
+  return '<div class="row"><span class="mut">Stores in each hospital. In transit is managed by the app.</span><button class="btn p" style="flex:0 0 auto" onclick="editStore(\'\')">+ New store</button></div><table><tr><th>Store</th><th>Hospital</th><th>Type</th><th></th></tr>' + S.M.stores.filter(function (s) { return s.type !== 'TRANSIT'; }).map(function (s) { return '<tr><td>' + esc(s.name) + (s.active === 'YES' ? '' : ' <span class="tag rd">inactive</span>') + '<div class="sm mut">' + s.code + '</div></td><td class="sm">' + esc((S.ix.hosp[s.hospital] || {}).name) + '</td><td class="sm">' + (s.type === 'MAIN' ? 'Main' : 'Sub-store') + '</td><td class="r"><button class="btn s" onclick="editStore(\'' + s.code + '\')">Edit</button></td></tr>'; }).join('') + '</table>';
+};
+function editStore(code) {
+  var s = code ? S.ix.store[code] : { name: '', hospital: 'BRH', type: 'SUB', active: 'YES' };
+  openModal('<h3>' + (code ? 'Edit store' : 'New store') + '</h3><div class="row"><label class="f">Name<input id="esN" value="' + esc(s.name) + '"></label>' + (code ? '' : '<label class="f">Short code<input id="esC" maxlength="6" placeholder="e.g. CSSD"></label>') + '<label class="f">Hospital<select id="esH"' + (code ? ' disabled' : '') + '>' + S.M.hospitals.map(function (h) { return '<option value="' + h.code + '"' + (h.code === s.hospital ? ' selected' : '') + '>' + esc(h.name) + '</option>'; }).join('') + '</select></label><label class="f">Type<select id="esT"><option value="MAIN"' + (s.type === 'MAIN' ? ' selected' : '') + '>Main store</option><option value="SUB"' + (s.type === 'SUB' ? ' selected' : '') + '>Sub-store</option></select></label></div><label class="sm" style="display:block;margin-top:6px"><input type="checkbox" id="esA" style="width:auto"' + (s.active === 'YES' ? ' checked' : '') + '> Active</label><div id="esMsg"></div><div class="row" style="margin-top:8px"><button class="btn p" id="esS">Save</button><button class="btn" onclick="closeModal()">Close</button></div>');
+  $('esS').onclick = function () { var b = this; b.disabled = true; save('store_save', { code: code, name: $('esN').value, short: $('esC') ? $('esC').value : '', hospital: $('esH').value, type: $('esT').value, active: $('esA').checked ? 'YES' : 'NO' }, 'Store ' + $('esN').value).then(function () { closeModal(); toast('Saved'); refresh(); }, function (e) { b.disabled = false; $('esMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; }); };
+}
+MT.depts = function () {
+  return '<div class="row"><span class="mut">Departments that ask for stock</span><button class="btn p" style="flex:0 0 auto" onclick="editDept(\'\')">+ New department</button></div><table><tr><th>Department</th><th>Hospital</th><th>Its store</th><th></th></tr>' + S.M.departments.map(function (x) { return '<tr><td>' + esc(x.name) + (x.active === 'YES' ? '' : ' <span class="tag rd">inactive</span>') + '</td><td class="sm">' + esc((S.ix.hosp[x.hospital] || {}).name) + '</td><td class="sm">' + (x.store ? esc(storeName(x.store)) : '—') + '</td><td class="r"><button class="btn s" onclick="editDept(\'' + x.code + '\')">Edit</button></td></tr>'; }).join('') + '</table>';
+};
+function editDept(code) {
+  var x = code ? S.M.departments.filter(function (d) { return d.code === code; })[0] : { name: '', hospital: 'BRH', store: '', active: 'YES' };
+  openModal('<h3>' + (code ? 'Edit department' : 'New department') + '</h3><div class="row"><label class="f">Name<input id="edN" value="' + esc(x.name) + '"></label><label class="f">Hospital<select id="edH">' + S.M.hospitals.map(function (h) { return '<option value="' + h.code + '"' + (h.code === x.hospital ? ' selected' : '') + '>' + esc(h.name) + '</option>'; }).join('') + '</select></label><label class="f">Its store<select id="edS"><option value="">—</option>' + S.M.stores.filter(function (s) { return s.type !== 'TRANSIT'; }).map(function (s) { return '<option value="' + s.code + '"' + (s.code === x.store ? ' selected' : '') + '>' + esc(s.name + ' (' + s.code + ')') + '</option>'; }).join('') + '</select></label></div><label class="sm" style="display:block;margin-top:6px"><input type="checkbox" id="edA" style="width:auto"' + (x.active === 'YES' ? ' checked' : '') + '> Active</label><div id="edMsg"></div><div class="row" style="margin-top:8px"><button class="btn p" id="edSv">Save</button><button class="btn" onclick="closeModal()">Close</button></div>');
+  $('edSv').onclick = function () { var b = this; b.disabled = true; save('dept_save', { code: code, name: $('edN').value, hospital: $('edH').value, store: $('edS').value, active: $('edA').checked ? 'YES' : 'NO' }, 'Department ' + $('edN').value).then(function () { closeModal(); toast('Saved'); refresh(); }, function (e) { b.disabled = false; $('edMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; }); };
+}
+MT.hosp = function () {
+  return '<p class="sm mut">Only active hospitals show anywhere in the app. Bharuch is active; turn Ankleshwar and Tavra on when they start.</p><table><tr><th>Hospital</th><th>Status</th><th></th></tr>' + S.M.hospitals.map(function (h) { return '<tr><td>' + esc(h.name) + '<div class="sm mut">' + h.code + '</div></td><td>' + (h.active === 'YES' ? '<span class="tag g">active</span>' : '<span class="tag">not started</span>') + '</td><td class="r"><button class="btn s" onclick="toggleHosp(\'' + h.code + '\')">' + (h.active === 'YES' ? 'Turn off' : 'Turn on') + '</button></td></tr>'; }).join('') + '</table>';
+};
+function toggleHosp(code) { var h = S.ix.hosp[code]; var on = h.active !== 'YES'; if (!confirm((on ? 'Turn on ' : 'Turn off ') + h.name + '?')) return; save('hospital_save', { code: code, name: h.name, active: on ? 'YES' : 'NO' }, (on ? 'Turn on ' : 'Turn off ') + h.name).then(function () { toast('Saved'); refresh(); }, function (e) { paintUnsaved(e.error); }); }
+MT.users = function () {
+  var us = S.users || [];
+  return '<div class="row"><span class="mut">' + us.length + ' user(s). Staff sign in with their mobile and a PIN that you set.</span><button class="btn p" style="flex:0 0 auto" onclick="editUser(\'\')">+ New user</button></div><table><tr><th>Name</th><th>Roles</th><th>Where</th><th></th></tr>' + us.map(function (u) { return '<tr><td>' + esc(u.name) + (u.status === 'ACTIVE' ? '' : ' <span class="tag rd">disabled</span>') + (u.has_pin ? '' : ' <span class="tag a">no PIN yet</span>') + '<div class="sm mut">' + esc(u.mobile) + '</div></td><td class="sm">' + u.roles.map(function (r) { return esc((S.M.role_names || {})[r] || r); }).join(', ') + '</td><td class="sm">' + (u.hospital === 'ALL' ? 'All hospitals' : esc((S.ix.hosp[u.hospital] || {}).name || u.hospital)) + (u.stores.length ? '<br>' + u.stores.map(function (c) { return esc(storeName(c)); }).join(', ') : '') + '</td><td class="r"><button class="btn s" onclick="editUser(\'' + u.user_id + '\')">Edit</button></td></tr>'; }).join('') + '</table>' +
+    '<h3 style="margin-top:14px">What each role can do</h3><table class="sm"><tr><th>Role</th><th>Can do</th></tr><tr><td>Admin</td><td>Everything, including users, hospitals, stores and approving write-offs</td></tr><tr><td>Store manager</td><td>Receive, issue, accept, use, count, labels, items, barcodes, vendors, approve count differences (not their own)</td></tr><tr><td>Sub-store keeper</td><td>For their own stores only: accept, use on patient, return to main store, count, ask for write-off</td></tr><tr><td>Auditor</td><td>See stock and reports, count any store, change nothing else</td></tr><tr><td>Requester, Purchase, Accountant, Maintenance</td><td>Used from Phase 2 and 3; nothing yet</td></tr></table>';
+};
+function editUser(id) {
+  var u = id ? (S.users || []).filter(function (x) { return x.user_id === id; })[0] : { name: '', mobile: '', roles: [], hospital: 'BRH', stores: [], status: 'ACTIVE' };
+  var allRoles = Object.keys(S.M.role_names || {});
+  var stores = S.M.stores.filter(function (s) { return s.type !== 'TRANSIT' && s.active === 'YES'; });
+  openModal('<h3>' + (id ? 'Edit ' + esc(u.name) : 'New user') + '</h3><div class="row"><label class="f">Name<input id="euN" value="' + esc(u.name) + '"></label><label class="f">Mobile<input id="euM" inputmode="numeric" maxlength="10" value="' + esc(u.mobile) + '"></label><label class="f">Hospital<select id="euH"><option value="ALL"' + (u.hospital === 'ALL' ? ' selected' : '') + '>All hospitals</option>' + S.M.hospitals.map(function (h) { return '<option value="' + h.code + '"' + (h.code === u.hospital ? ' selected' : '') + '>' + esc(h.name) + '</option>'; }).join('') + '</select></label></div>' +
+    '<p class="sm b" style="margin:10px 0 4px">Roles</p><div class="row">' + allRoles.map(function (r) { return '<label class="sm" style="flex:1 1 200px"><input type="checkbox" class="euR" value="' + r + '" style="width:auto"' + (u.roles.indexOf(r) >= 0 ? ' checked' : '') + '> ' + esc(S.M.role_names[r]) + '</label>'; }).join('') + '</div>' +
+    '<p class="sm b" style="margin:10px 0 4px">Own stores (for a sub-store keeper)</p><div class="row">' + stores.map(function (s) { return '<label class="sm" style="flex:1 1 200px"><input type="checkbox" class="euS" value="' + s.code + '" style="width:auto"' + (u.stores.indexOf(s.code) >= 0 ? ' checked' : '') + '> ' + esc(s.name + ' (' + ((S.ix.hosp[s.hospital] || {}).name || s.hospital) + ')') + '</label>'; }).join('') + '</div>' +
+    (id ? '<label class="sm" style="display:block;margin-top:8px"><input type="checkbox" id="euD" style="width:auto"' + (u.status === 'DISABLED' ? ' checked' : '') + '> Disabled (signs them out everywhere)</label>' : '') +
+    '<div class="warnbox sm">Keep roles apart where you can: the person who raises a write-off or count can\'t approve it.</div><div id="euMsg"></div><div class="row" style="margin-top:8px"><button class="btn p" id="euS">Save</button>' + (id ? '<button class="btn" id="euPin">Set PIN</button>' : '') + '<button class="btn" onclick="closeModal()">Close</button></div>');
+  $('euS').onclick = function () {
+    var b = this; b.disabled = true;
+    var rs = [].slice.call(document.querySelectorAll('.euR:checked')).map(function (x) { return x.value; }), ss = [].slice.call(document.querySelectorAll('.euS:checked')).map(function (x) { return x.value; });
+    save('user_save', { user_id: id, name: $('euN').value, mobile: $('euM').value, hospital: $('euH').value, roles: rs, stores: ss, status: $('euD') && $('euD').checked ? 'DISABLED' : 'ACTIVE' }, 'User ' + $('euN').value).then(function (j) { toast('Saved'); refresh().then(function () { if (!id) { editUser(j.user_id); setTimeout(function () { var p = $('euPin'); if (p) p.click(); }, 50); } else closeModal(); }); }, function (e) { b.disabled = false; $('euMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+  };
+  if ($('euPin')) $('euPin').onclick = function () {
+    var p = prompt('New PIN for ' + u.name + ' (4 to 6 digits). Tell it to them in person.'); if (p == null) return;
+    save('user_pin', { user_id: id, pin: p.trim() }, 'PIN for ' + u.name).then(function () { toast('PIN set. Old sign-ins of ' + u.name + ' are closed.'); refresh(); }, function (e) { $('euMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; });
+  };
+}
+MT.purge = function () {
+  return '<div class="errbox">Deletes every receipt, issue, use, count, write-off, batch and log row. Keeps hospitals, stores, departments, items, barcodes, levels, vendors and users. Use it once, after the trial, before real use.</div><label class="f">Type PURGE to confirm<input id="pgIn"></label><button class="btn d" style="margin-top:8px" onclick="doPurge()">Delete trial data</button>';
+};
+function doPurge() { if ($('pgIn').value !== 'PURGE') { toast('Type PURGE first.'); return; } save('purge', { confirm: 'PURGE' }, 'Purge trial data').then(function () { toast('Trial data deleted'); refresh(true); }, function (e) { paintUnsaved(e.error); }); }
+
+/* ================= ME ================= */
+VIEWS.me = {
+  html: function () {
+    var u = S.me;
+    return '<div class="card"><h3>' + esc(u.name) + '</h3><p class="mut">' + esc(u.mobile) + ' · ' + u.roles.map(function (r) { return esc((S.M.role_names || {})[r] || r); }).join(', ') + '</p>' + (u.stores.length ? '<p class="sm">Own stores: ' + u.stores.map(function (c) { return esc(storeName(c)); }).join(', ') + '</p>' : '') +
+      '<h3 style="margin-top:14px">Change my PIN</h3><div class="row"><label class="f">Current PIN<input id="cpO" type="password" inputmode="numeric" maxlength="6"></label><label class="f">New PIN<input id="cpN" type="password" inputmode="numeric" maxlength="6"></label></div><div id="cpMsg"></div><div class="row" style="margin-top:8px"><button class="btn p" id="cpB">Change PIN</button></div>' +
+      '<h3 style="margin-top:14px">This device</h3><p class="sm mut">Version ' + APP_VERSION + ' · ' + (OUT.length ? OUT.length + ' change(s) not saved yet' : 'all changes saved') + '</p><div class="row"><button class="btn" id="chkB">Check connection</button><button class="btn d" onclick="signOut()">Sign out</button></div><div id="chkMsg"></div></div>';
+  },
+  bind: function () {
+    $('cpB').onclick = function () { var b = this; b.disabled = true; save('change_pin', { old_pin: $('cpO').value, new_pin: $('cpN').value }, 'Change my PIN').then(function () { b.disabled = false; $('cpO').value = ''; $('cpN').value = ''; $('cpMsg').innerHTML = '<div class="okbox">PIN changed. Other phones signed in as you are signed out.</div>'; }, function (e) { b.disabled = false; $('cpMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; }); };
+    $('chkB').onclick = function () { var t0 = Date.now(); $('chkMsg').innerHTML = '<p class="sm mut">Checking…</p>'; post({ action: 'ping' }, 20000).then(function (j) { $('chkMsg').innerHTML = j.ok ? '<div class="okbox">Connected to the sheet (' + (Date.now() - t0) + ' ms, script ' + esc(j.version) + ').</div>' : '<div class="errbox">' + esc(j.error) + '</div>'; }, function (e) { $('chkMsg').innerHTML = '<div class="errbox">' + esc(e.error) + '</div>'; }); };
+  }
+};
+function signOut() { if (OUT.length && !confirm(OUT.length + ' change(s) are not saved yet and will be lost. Sign out anyway?')) return; OUT = []; saveOutbox(); localStorage.removeItem(LS.data); S.M = null; S.K = null; S.users = null; S.revs = {}; signOutLocal(); }
+
+/* ================= start ================= */
+(function start() {
+  loadOutbox();
+  S.token = localStorage.getItem(LS.tok) || '';
+  var had = loadLocal();
+  S.view = S.token ? 'home' : 'login';
+  render();                                        // instant: the copy saved on this device
+  if (S.token) refresh(!had).then(function () { render(); flush(true); });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
